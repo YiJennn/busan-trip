@@ -1163,7 +1163,7 @@ let tripData = [
   { day:1, time:'11:30', name:'新世界百貨 Centum City', desc:'❗ 必逛：金氏世界紀錄最大百貨公司\n美食街、免稅店、頂樓溜冰場\n伴手禮＋退稅一次搞定', cat:'shop', lat:35.1690, lng:129.1295, transport:'計程車 15分鐘' },
   { day:1, time:'17:30', name:'🔄 Yacht Holic 夜間遊艇', desc:'二選一：夜間遊艇 或 廣安里海水浴場／廣安大橋\n💰 遊艇不能用 pass，自費約 ₩30,000/人\n海上看海雲台夜景＋廣安大橋燈光\nDay 2 遊艇訂不到或時間不行就改今晚搭', cat:'sight', lat:35.1562, lng:129.1452, transport:'計程車 15分鐘（搭遊艇就直接去吃晚餐）' },
   { day:1, time:'17:30', name:'🔄 廣安里海水浴場／廣安大橋', desc:'二選一：搭遊艇就跳過\n海邊咖啡廳放空，啤酒配廣安大橋燈光秀\n日落約 17:40，之後大橋燈光亮起', cat:'sight', lat:35.1532, lng:129.1187, transport:'步行 10分鐘' },
-  { day:1, time:'19:30', name:'人蔘雞湯（晚餐）', desc:'❗ 必吃：冬天暖胃首選，一人一鍋', cat:'food', lat:35.1560, lng:129.1200, transport:'地鐵 20分鐘' },
+  { day:1, time:'19:00', name:'人蔘雞湯（晚餐）', desc:'❗ 必吃：冬天暖胃首選，一人一鍋', cat:'food', lat:35.1560, lng:129.1200, transport:'地鐵 20分鐘' },
   { day:1, time:'21:00', name:'海雲台飯店 Check-in', desc:'入住休息，明天是通行證日', cat:'stay', lat:35.1588, lng:129.1600, transport:'' },
 
   // ===== Day 2 (1/21 四) — 通行證日，晚上移動到西面 =====
@@ -1581,7 +1581,7 @@ function loadChecklist() {
 }
 
 // ===== PERSISTENCE =====
-const DATA_VERSION = 'v36';
+const DATA_VERSION = 'v37';
 function save() { localStorage.setItem('busan-trip', JSON.stringify(tripData)); localStorage.setItem('busan-trip-ver', DATA_VERSION); }
 function load() {
   const ver = localStorage.getItem('busan-trip-ver');
