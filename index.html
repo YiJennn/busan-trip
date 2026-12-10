@@ -1190,7 +1190,7 @@ let tripData = [
   { day:3, time:'14:30', name:'白淺灘文化村', desc:'影島海岸懸崖上的彩色村落\n沿步道慢慢走，看絕美海景', cat:'sight', lat:35.0720, lng:129.0580, transport:'步行或公車 10分鐘' },
   { day:3, time:'16:00', name:'Cafe Age 吊索咖啡廳', desc:'影島絕壁上的吊索咖啡廳\n搭吊索滑過海崖取咖啡，超刺激\n💰 吊索一次約 NT$400', cat:'sight', lat:35.0765, lng:129.0460, transport:'計程車 15分鐘' },
   { day:3, time:'17:30', name:'樂天百貨（光復店）＋樂天超市', desc:'百貨和超市就在旁邊，晚餐前順便逛', cat:'shop', lat:35.0975, lng:129.0365, transport:'步行 10分鐘' },
-  { day:3, time:'19:30', name:'富平罐頭夜市', desc:'⚡ 有時間再去（約 19:30 開始）\n各種韓式小吃攤，邊走邊吃', cat:'food', lat:35.1041, lng:129.0271, transport:'地鐵 15分鐘' },
+  { day:3, time:'19:30', name:'富平罐頭夜市（推薦國際炸雞、紅豆奶油艾草麻吉）', desc:'❗ 推薦：國際炸雞、紅豆奶油艾草麻吉\n約 19:30 開始，各種韓式小吃攤，邊走邊吃', cat:'food', lat:35.1041, lng:129.0271, transport:'地鐵 15分鐘' },
   { day:3, time:'21:00', name:'回西面飯店', desc:'明天滑雪，早點休息', cat:'stay', lat:35.1578, lng:129.0598, transport:'' },
 
   // ===== Day 4 (1/23 六) — 滑雪日 =====
@@ -1581,7 +1581,7 @@ function loadChecklist() {
 }
 
 // ===== PERSISTENCE =====
-const DATA_VERSION = 'v41';
+const DATA_VERSION = 'v42';
 function save() { localStorage.setItem('busan-trip', JSON.stringify(tripData)); localStorage.setItem('busan-trip-ver', DATA_VERSION); }
 function load() {
   const ver = localStorage.getItem('busan-trip-ver');
