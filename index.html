@@ -1185,8 +1185,8 @@ let tripData = [
   { day:3, time:'10:30', name:'甘川文化村', desc:'彩色階梯村落，小王子雕像必拍', cat:'sight', lat:35.0973, lng:129.0105, transport:'計程車 15分鐘' },
   { day:3, time:'12:30', name:'午餐：BIFF 廣場附近', desc:'在 BIFF 廣場附近找餐廳吃午餐', cat:'food', lat:35.0980, lng:129.0285, transport:'步行 3分鐘' },
   { day:3, time:'13:30', name:'BIFF 廣場', desc:'飯後吃糖餅當點心\n還有辣炒年糕、烤魷魚等小吃', cat:'food', lat:35.0976, lng:129.0280, transport:'步行 5分鐘' },
-  { day:3, time:'13:45', name:'札嘎其市場（逛逛）', desc:'韓國最大海鮮市場，走過去看看就好\n⚠️ 聽說會宰觀光客，不在這裡吃', cat:'sight', lat:35.0966, lng:129.0306, transport:'步行 10分鐘' },
-  { day:3, time:'14:00', name:'南浦洞換錢所', desc:'南浦洞匯率最好，大筆換錢在這', cat:'shop', lat:35.1000, lng:129.0295, transport:'公車/計程車 15分鐘' },
+  { day:3, time:'13:45', name:'南浦洞換錢所', desc:'南浦洞匯率最好，大筆換錢在這', cat:'shop', lat:35.1000, lng:129.0295, transport:'步行 10分鐘' },
+  { day:3, time:'14:00', name:'札嘎其市場（逛逛）', desc:'韓國最大海鮮市場，走過去看看就好\n⚠️ 聽說會宰觀光客，不在這裡吃', cat:'sight', lat:35.0966, lng:129.0306, transport:'公車/計程車 15分鐘' },
   { day:3, time:'14:30', name:'白淺灘文化村', desc:'影島海岸懸崖上的彩色村落\n沿步道慢慢走，看絕美海景', cat:'sight', lat:35.0720, lng:129.0580, transport:'步行或公車 10分鐘' },
   { day:3, time:'16:00', name:'Cafe Age 吊索咖啡廳', desc:'影島絕壁上的吊索咖啡廳\n搭吊索滑過海崖取咖啡，超刺激\n💰 吊索一次約 NT$400', cat:'sight', lat:35.0765, lng:129.0460, transport:'計程車 15分鐘' },
   { day:3, time:'17:30', name:'樂天百貨（光復店）＋樂天超市', desc:'百貨和超市就在旁邊，晚餐前順便逛', cat:'shop', lat:35.0975, lng:129.0365, transport:'步行 10分鐘' },
@@ -1581,7 +1581,7 @@ function loadChecklist() {
 }
 
 // ===== PERSISTENCE =====
-const DATA_VERSION = 'v40';
+const DATA_VERSION = 'v41';
 function save() { localStorage.setItem('busan-trip', JSON.stringify(tripData)); localStorage.setItem('busan-trip-ver', DATA_VERSION); }
 function load() {
   const ver = localStorage.getItem('busan-trip-ver');
