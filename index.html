@@ -1191,9 +1191,8 @@ let tripData = [
   { day:3, time:'16:00', name:'Cafe Age 吊索咖啡廳', desc:'影島絕壁上的吊索咖啡廳\n搭吊索滑過海崖取咖啡，超刺激\n💰 吊索一次約 NT$400', cat:'sight', lat:35.0765, lng:129.0460, transport:'計程車 15分鐘' },
   { day:3, time:'17:30', name:'樂天百貨（光復店）＋樂天超市', desc:'百貨和超市就在旁邊，晚餐前順便逛', cat:'shop', lat:35.0975, lng:129.0365, transport:'步行 10分鐘' },
   { day:3, time:'18:30', name:'醬蟹（晚餐）', desc:'❗ 必吃：醬油漬生蟹拌飯，被稱為「飯小偷」', cat:'food', lat:35.0995, lng:129.0310, transport:'步行 10分鐘' },
-  { day:3, time:'19:30', name:'富平罐頭夜市', desc:'⚡ 有時間再去（約 19:30 開始）\n各種韓式小吃攤，邊走邊吃', cat:'food', lat:35.1041, lng:129.0271, transport:'步行 10分鐘' },
-  { day:3, time:'20:30', name:'龍頭山公園＋釜山塔夜景', desc:'⚡ 有時間再去：登塔看市區夜景\n💰 ₩12,000/人', cat:'sight', lat:35.1008, lng:129.0327, transport:'地鐵 15分鐘' },
-  { day:3, time:'21:30', name:'回西面飯店', desc:'明天滑雪，早點休息', cat:'stay', lat:35.1578, lng:129.0598, transport:'' },
+  { day:3, time:'19:30', name:'富平罐頭夜市', desc:'⚡ 有時間再去（約 19:30 開始）\n各種韓式小吃攤，邊走邊吃', cat:'food', lat:35.1041, lng:129.0271, transport:'地鐵 15分鐘' },
+  { day:3, time:'21:00', name:'回西面飯店', desc:'明天滑雪，早點休息', cat:'stay', lat:35.1578, lng:129.0598, transport:'' },
 
   // ===== Day 4 (1/23 六) — 滑雪日 =====
   { day:4, time:'07:00', name:'從西面飯店出發', desc:'帶好保暖衣物，準備滑雪去！', cat:'stay', lat:35.1578, lng:129.0598, transport:'步行到集合點 5分鐘' },
@@ -1207,7 +1206,7 @@ let tripData = [
   { day:5, time:'09:00', name:'退房，行李寄放飯店', desc:'輕裝出發，最後一天', cat:'stay', lat:35.1578, lng:129.0598, transport:'步行 5分鐘' },
   { day:5, time:'10:00', name:'醫美', desc:'❗ 一定要先預約！大約留 2～3 小時', cat:'shop', lat:35.1560, lng:129.0600, transport:'地鐵 約20分鐘' },
   { day:5, time:'13:00', name:'光復路時尚街', desc:'衣服、美妝、伴手禮一次逛', cat:'shop', lat:35.0995, lng:129.0320, transport:'地鐵 約20分鐘' },
-  { day:5, time:'15:00', name:'樂天超市補貨／樂天百貨西面店', desc:'最後一波購物＋退稅，買伴手禮', cat:'shop', lat:35.1571, lng:129.0618, transport:'地鐵 約20分鐘' },
+  { day:5, time:'15:00', name:'樂天超市補貨（西面）', desc:'最後一波補貨，買伴手禮', cat:'shop', lat:35.1571, lng:129.0618, transport:'地鐵 約20分鐘' },
   { day:5, time:'16:30', name:'國際市場', desc:'⚡ 有時間再去（晚上約 19:00～20:00 關門）\n各式韓國小物', cat:'shop', lat:35.1017, lng:129.0281, transport:'地鐵 約20分鐘' },
   { day:5, time:'18:00', name:'回飯店拿行李，出發去機場', desc:'⚠️ 最晚起飛前 3 小時出發（18:50 前）\n西面到機場約 40～50 分鐘', cat:'stay', lat:35.1578, lng:129.0598, transport:'地鐵+輕軌 約40～50分鐘' },
   { day:5, time:'19:00', name:'金海機場', desc:'21:50 起飛 → 桃園 23:40 抵達', cat:'transport', lat:35.1796, lng:128.9382, transport:'' },
@@ -1583,7 +1582,7 @@ function loadChecklist() {
 }
 
 // ===== PERSISTENCE =====
-const DATA_VERSION = 'v29';
+const DATA_VERSION = 'v30';
 function save() { localStorage.setItem('busan-trip', JSON.stringify(tripData)); localStorage.setItem('busan-trip-ver', DATA_VERSION); }
 function load() {
   const ver = localStorage.getItem('busan-trip-ver');
