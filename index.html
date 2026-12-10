@@ -946,14 +946,14 @@
         <span class="t-icon">1️⃣</span>
         <div>
           <div class="t-title">Day 1 — 機場→海雲台→廣安里（住海雲台）</div>
-          <div class="t-desc">輕軌＋地鐵到海雲台寄行李，海雲台市場→新世界百貨，晚上廣安里看大橋夜景</div>
+          <div class="t-desc">輕軌＋地鐵到海雲台寄行李，海雲台市場→新世界百貨，晚上廣安里看大橋夜景（備案：夜間遊艇）</div>
         </div>
       </div>
       <div class="transport-row">
         <span class="t-icon">2️⃣</span>
         <div>
           <div class="t-title">Day 2 — 通行證日，東釜山→海雲台→西面（換住西面）</div>
-          <div class="t-desc">天空膠囊→青沙浦啟用 Pass→海邊小火車→Luge→Outlets→Spa Land→夜間遊艇，晚上回海雲台拿行李，地鐵到西面 check-in</div>
+          <div class="t-desc">天空膠囊→青沙浦啟用 Pass→海邊小火車→Luge→Outlets→Spa Land→夜間遊艇（備案：釜山塔），晚上回海雲台拿行李，地鐵到西面 check-in</div>
         </div>
       </div>
       <div class="transport-row">
@@ -973,8 +973,8 @@
       <div class="transport-row">
         <span class="t-icon">5️⃣</span>
         <div>
-          <div class="t-title">Day 5 — 南浦洞→西面→機場</div>
-          <div class="t-desc">早上國際市場＋光復路，回西面做醫美、逛樂天，最晚 18:50 從飯店出發，地鐵＋輕軌到機場</div>
+          <div class="t-title">Day 5 — 西面→南浦洞→西面→機場</div>
+          <div class="t-desc">早上醫美，再逛光復路、樂天補貨，有時間去國際市場，最晚 18:50 從飯店出發，地鐵＋輕軌到機場</div>
         </div>
       </div>
     </div>
@@ -1161,9 +1161,10 @@ let tripData = [
   { day:1, time:'08:00', name:'海雲台市場', desc:'❗ 必吃：31公分刀削麵！超長麵條超有噱頭\n還有魚板、堅果黑糖餅（씨앗호떡）、現烤海鮮\n❗ 1月草莓正當季，又大又甜又便宜！', cat:'food', lat:35.1631, lng:129.1636, transport:'步行 10分鐘' },
   { day:1, time:'09:30', name:'海雲台海水浴場散步', desc:'冬日海邊散步，感受釜山海洋氛圍', cat:'sight', lat:35.1588, lng:129.1600, transport:'地鐵 10分鐘' },
   { day:1, time:'11:00', name:'新世界百貨 Centum City', desc:'❗ 必逛：金氏世界紀錄最大百貨公司\n美食街、免稅店、頂樓溜冰場\n伴手禮＋退稅一次搞定', cat:'shop', lat:35.1690, lng:129.1295, transport:'地鐵 15分鐘' },
-  { day:1, time:'17:30', name:'人蔘雞湯（晚餐）', desc:'❗ 必吃：冬天暖胃首選，一人一鍋', cat:'food', lat:35.1560, lng:129.1200, transport:'步行 5分鐘' },
-  { day:1, time:'19:00', name:'廣安里海水浴場', desc:'海邊咖啡廳放空，看廣安大橋', cat:'sight', lat:35.1532, lng:129.1187, transport:'步行 10分鐘' },
-  { day:1, time:'20:00', name:'廣安大橋夜景', desc:'啤酒配夜景，釜山最美大橋燈光秀', cat:'sight', lat:35.1460, lng:129.1250, transport:'地鐵 20分鐘' },
+  { day:1, time:'17:30', name:'人蔘雞湯（晚餐）', desc:'❗ 必吃：冬天暖胃首選，一人一鍋', cat:'food', lat:35.1560, lng:129.1200, transport:'計程車 15分鐘' },
+  { day:1, time:'18:30', name:'🔄 備案：Yacht Holic 夜間遊艇', desc:'備案：Day 2 遊艇不行（pass 不含夜間場或訂不到）就改今晚搭\n⚠️ 今天還沒啟用 pass，要自費（原價約 ₩30,000/人）\n海上欣賞海雲台夜景', cat:'sight', lat:35.1562, lng:129.1452, transport:'計程車 15分鐘' },
+  { day:1, time:'19:30', name:'廣安里海水浴場', desc:'海邊咖啡廳放空，看廣安大橋', cat:'sight', lat:35.1532, lng:129.1187, transport:'步行 10分鐘' },
+  { day:1, time:'20:30', name:'廣安大橋夜景', desc:'啤酒配夜景，釜山最美大橋燈光秀', cat:'sight', lat:35.1460, lng:129.1250, transport:'地鐵 20分鐘' },
   { day:1, time:'21:30', name:'海雲台飯店 Check-in', desc:'入住休息，明天是通行證日', cat:'stay', lat:35.1588, lng:129.1600, transport:'' },
 
   // ===== Day 2 (1/21 四) — 通行證日，晚上移動到西面 =====
@@ -1174,7 +1175,7 @@ let tripData = [
   { day:2, time:'13:00', name:'午餐：Luge 附近', desc:'Luge 附近三選一', cat:'food', lat:35.1915, lng:129.2120, transport:'步行 5分鐘' },
   { day:2, time:'14:00', name:'東釜山樂天 Outlets／樂天購物中心美食街', desc:'最省時間的選擇，吃飯＋逛街一次解決', cat:'shop', lat:35.1912, lng:129.2117, transport:'計程車 25分鐘' },
   { day:2, time:'15:30', name:'Spa Land Centum City', desc:'🎫 通行證景點：韓國最大汗蒸幕\n多種主題池＋休息區，好好放鬆\n💰 原價 ₩22,000/人', cat:'sight', lat:35.1695, lng:129.1316, transport:'計程車 15分鐘' },
-  { day:2, time:'18:00', name:'Yacht Holic 夜間遊艇', desc:'🎫 通行證景點（約 18:00～19:00）\n⚠️ 確認 pass 包不包含夜間場、在哪裡上船\n海上欣賞海雲台夜景', cat:'sight', lat:35.1562, lng:129.1452, transport:'計程車 15分鐘' },
+  { day:2, time:'18:00', name:'Yacht Holic 夜間遊艇（備案：釜山塔）', desc:'🎫 通行證景點（約 18:00～19:00）\n⚠️ 確認 pass 包不包含夜間場、在哪裡上船\n海上欣賞海雲台夜景\n🔄 備案：遊艇不行就改去釜山塔夜景（🎫 釜山 pass 也可用）', cat:'sight', lat:35.1562, lng:129.1452, transport:'計程車 15分鐘' },
   { day:2, time:'19:30', name:'松亭海水浴場＋咖啡街', desc:'⚡ 有時間再去：海邊散步＋喝咖啡', cat:'sight', lat:35.1783, lng:129.2007, transport:'地鐵 約50分鐘（回海雲台拿行李再到西面）' },
   { day:2, time:'20:30', name:'移動到西面飯店 Check-in', desc:'先回海雲台飯店拿寄放的行李\n再搭地鐵2號線到西面 Check-in', cat:'stay', lat:35.1578, lng:129.0598, transport:'計程車 15分鐘' },
   { day:2, time:'21:30', name:'荒嶺山烽火台', desc:'⚡ 有體力再去：俯瞰西面＋廣安大橋夜景\n搭計程車上山', cat:'sight', lat:35.1556, lng:129.0817, transport:'' },
@@ -1203,10 +1204,11 @@ let tripData = [
   { day:4, time:'21:00', name:'回西面飯店', desc:'滑雪一整天，好好休息', cat:'stay', lat:35.1578, lng:129.0598, transport:'' },
 
   // ===== Day 5 (1/24 日) — 醫美＋回程 =====
-  { day:5, time:'09:00', name:'退房，行李寄放飯店', desc:'輕裝出發，最後一天', cat:'stay', lat:35.1578, lng:129.0598, transport:'地鐵 15分鐘' },
-  { day:5, time:'09:30', name:'國際市場＋光復路時尚街', desc:'⚡ 有時間再去（國際市場晚上約 19:00～20:00 關門）\n衣服、美妝、伴手禮、各式韓國小物', cat:'shop', lat:35.1017, lng:129.0281, transport:'地鐵 15分鐘' },
-  { day:5, time:'12:30', name:'醫美', desc:'❗ 一定要先預約！大約留 2～3 小時', cat:'shop', lat:35.1560, lng:129.0600, transport:'步行 5分鐘' },
-  { day:5, time:'15:30', name:'樂天超市補貨／樂天百貨西面店', desc:'最後一波購物＋退稅，買伴手禮', cat:'shop', lat:35.1571, lng:129.0618, transport:'步行 5分鐘' },
+  { day:5, time:'09:00', name:'退房，行李寄放飯店', desc:'輕裝出發，最後一天', cat:'stay', lat:35.1578, lng:129.0598, transport:'步行 5分鐘' },
+  { day:5, time:'10:00', name:'醫美', desc:'❗ 一定要先預約！大約留 2～3 小時', cat:'shop', lat:35.1560, lng:129.0600, transport:'地鐵 約20分鐘' },
+  { day:5, time:'13:00', name:'光復路時尚街', desc:'衣服、美妝、伴手禮一次逛', cat:'shop', lat:35.0995, lng:129.0320, transport:'地鐵 約20分鐘' },
+  { day:5, time:'15:00', name:'樂天超市補貨／樂天百貨西面店', desc:'最後一波購物＋退稅，買伴手禮', cat:'shop', lat:35.1571, lng:129.0618, transport:'地鐵 約20分鐘' },
+  { day:5, time:'16:30', name:'國際市場', desc:'⚡ 有時間再去（晚上約 19:00～20:00 關門）\n各式韓國小物', cat:'shop', lat:35.1017, lng:129.0281, transport:'地鐵 約20分鐘' },
   { day:5, time:'18:00', name:'回飯店拿行李，出發去機場', desc:'⚠️ 最晚起飛前 3 小時出發（18:50 前）\n西面到機場約 40～50 分鐘', cat:'stay', lat:35.1578, lng:129.0598, transport:'地鐵+輕軌 約40～50分鐘' },
   { day:5, time:'19:00', name:'金海機場', desc:'21:50 起飛 → 桃園 23:40 抵達', cat:'transport', lat:35.1796, lng:128.9382, transport:'' },
 ];
@@ -1581,7 +1583,7 @@ function loadChecklist() {
 }
 
 // ===== PERSISTENCE =====
-const DATA_VERSION = 'v28';
+const DATA_VERSION = 'v29';
 function save() { localStorage.setItem('busan-trip', JSON.stringify(tripData)); localStorage.setItem('busan-trip-ver', DATA_VERSION); }
 function load() {
   const ver = localStorage.getItem('busan-trip-ver');
