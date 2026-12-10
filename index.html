@@ -946,7 +946,7 @@
         <span class="t-icon">1️⃣</span>
         <div>
           <div class="t-title">Day 1 — 機場→海雲台→廣安里（住海雲台）</div>
-          <div class="t-desc">輕軌＋地鐵到海雲台寄行李，海雲台市場→新世界百貨，晚上廣安里看大橋夜景（備案：夜間遊艇）</div>
+          <div class="t-desc">輕軌＋地鐵到海雲台寄行李，海雲台市場→新世界百貨，晚上廣安里看大橋夜景（備案：夜間遊艇，搭遊艇就跳過廣安里）</div>
         </div>
       </div>
       <div class="transport-row">
@@ -1163,8 +1163,8 @@ let tripData = [
   { day:1, time:'11:00', name:'新世界百貨 Centum City', desc:'❗ 必逛：金氏世界紀錄最大百貨公司\n美食街、免稅店、頂樓溜冰場\n伴手禮＋退稅一次搞定', cat:'shop', lat:35.1690, lng:129.1295, transport:'地鐵 15分鐘' },
   { day:1, time:'17:30', name:'人蔘雞湯（晚餐）', desc:'❗ 必吃：冬天暖胃首選，一人一鍋', cat:'food', lat:35.1560, lng:129.1200, transport:'計程車 15分鐘' },
   { day:1, time:'18:30', name:'🔄 備案：Yacht Holic 夜間遊艇', desc:'備案：Day 2 遊艇不行（pass 不含夜間場或訂不到）就改今晚搭\n⚠️ 今天還沒啟用 pass，要自費（原價約 ₩30,000/人）\n海上欣賞海雲台夜景', cat:'sight', lat:35.1562, lng:129.1452, transport:'計程車 15分鐘' },
-  { day:1, time:'19:30', name:'廣安里海水浴場', desc:'海邊咖啡廳放空，看廣安大橋', cat:'sight', lat:35.1532, lng:129.1187, transport:'步行 10分鐘' },
-  { day:1, time:'20:30', name:'廣安大橋夜景', desc:'啤酒配夜景，釜山最美大橋燈光秀', cat:'sight', lat:35.1460, lng:129.1250, transport:'地鐵 20分鐘' },
+  { day:1, time:'19:30', name:'廣安里海水浴場', desc:'⏭️ 搭遊艇就跳過，搭完直接回飯店休息\n海邊咖啡廳放空，看廣安大橋', cat:'sight', lat:35.1532, lng:129.1187, transport:'步行 10分鐘' },
+  { day:1, time:'20:30', name:'廣安大橋夜景', desc:'⏭️ 搭遊艇就跳過（遊艇上就看得到大橋夜景）\n啤酒配夜景，釜山最美大橋燈光秀', cat:'sight', lat:35.1460, lng:129.1250, transport:'地鐵 20分鐘' },
   { day:1, time:'21:30', name:'海雲台飯店 Check-in', desc:'入住休息，明天是通行證日', cat:'stay', lat:35.1588, lng:129.1600, transport:'' },
 
   // ===== Day 2 (1/21 四) — 通行證日，晚上移動到西面 =====
@@ -1582,7 +1582,7 @@ function loadChecklist() {
 }
 
 // ===== PERSISTENCE =====
-const DATA_VERSION = 'v30';
+const DATA_VERSION = 'v31';
 function save() { localStorage.setItem('busan-trip', JSON.stringify(tripData)); localStorage.setItem('busan-trip-ver', DATA_VERSION); }
 function load() {
   const ver = localStorage.getItem('busan-trip-ver');
