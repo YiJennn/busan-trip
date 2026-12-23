@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 只開放這趟旅行的資料，其他路徑一律拒絕
+    match /trips/busan-2027/{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

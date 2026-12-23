@@ -2,1595 +2,225 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#EAF4FB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="釜山五日遊">
 <title>釜山五日遊 2027/1/20–1/24</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<style>
-  :root {
-    --bg: #FFFCF6;
-    --text: #3E3A39;
-    --text-light: #7A7574;
-    --card-bg: #FFFFFF;
-    --coral: #F2A497;
-    --sun: #F6D27A;
-    --sky: #A8D3E6;
-    --leaf: #B9DAA5;
-    --border: #3E3A39;
-    --radius: 24px;
-  }
-
-  @font-face {
-    font-family: 'Huninn';
-    src: url('https://cdn.jsdelivr.net/gh/niclin/font@master/jf-openhuninn-2.0.woff2') format('woff2');
-    font-display: swap;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Huninn', 'Noto Sans TC', 'PingFang TC', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-  }
-
-  /* ===== Hero Banner ===== */
-  .hero {
-    position: relative;
-    background: linear-gradient(180deg, var(--sky) 0%, #d4ecf7 60%, var(--bg) 100%);
-    padding: 40px 20px 60px;
-    text-align: center;
-    overflow: hidden;
-    border-bottom: 3px dashed var(--border);
-  }
-  .hero h1 {
-    font-size: 1.8rem;
-    color: var(--text);
-    position: relative;
-    z-index: 2;
-  }
-  .hero .subtitle {
-    font-size: 1rem;
-    color: var(--text-light);
-    margin-top: 4px;
-    position: relative;
-    z-index: 2;
-  }
-  .hero .dates {
-    display: inline-block;
-    background: var(--coral);
-    color: #fff;
-    padding: 6px 20px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-top: 12px;
-    border: 2px solid var(--border);
-    position: relative;
-    z-index: 2;
-  }
-
-  /* Hero decorations */
-  .hero-cloud {
-    position: absolute;
-    background: rgba(255,255,255,0.7);
-    border-radius: 50px;
-    height: 20px;
-  }
-  .cloud1 { width: 80px; top: 20px; left: 10%; animation: drift 9s ease-in-out infinite; }
-  .cloud2 { width: 60px; top: 40px; right: 15%; animation: drift 7s ease-in-out infinite reverse; }
-  .cloud3 { width: 100px; top: 55px; left: 50%; animation: drift 11s ease-in-out infinite; }
-  .hero-sun {
-    position: absolute;
-    top: 10px;
-    right: 30px;
-    width: 50px;
-    height: 50px;
-    background: var(--sun);
-    border-radius: 50%;
-    border: 3px solid var(--border);
-    animation: spin 20s linear infinite;
-    z-index: 1;
-  }
-  .hero-plane {
-    position: absolute;
-    font-size: 28px;
-    top: 30px;
-    left: 20%;
-    animation: fly 6s ease-in-out infinite;
-    z-index: 2;
-  }
-  .hero-wave {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 30px;
-    z-index: 1;
-  }
-  .hero-wave svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  @keyframes drift { 0%,100%{transform:translateX(0)} 50%{transform:translateX(30px)} }
-  @keyframes fly { 0%,100%{transform:translate(0,0) rotate(-5deg)} 50%{transform:translate(40px,-15px) rotate(5deg)} }
-  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-  @keyframes pop { from{transform:scale(0.9);opacity:0} to{transform:scale(1);opacity:1} }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
-
-  /* ===== Tabs ===== */
-  .tab-bar {
-    display: flex;
-    background: var(--card-bg);
-    border-bottom: 3px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-  }
-  .tab-btn {
-    flex: 1;
-    padding: 14px;
-    text-align: center;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: 600;
-    border: none;
-    background: transparent;
-    color: var(--text-light);
-    transition: all .3s;
-    font-family: inherit;
-  }
-  .tab-btn.active {
-    color: var(--text);
-    background: var(--sun);
-    border-bottom: 3px solid var(--border);
-  }
-  .tab-btn:hover { color: var(--text); background: #fef3d6; }
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-
-  /* ===== Day selector ===== */
-  .day-bar {
-    display: flex;
-    gap: 8px;
-    padding: 16px 20px;
-    overflow-x: auto;
-    background: var(--bg);
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .day-chip {
-    padding: 8px 20px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    border: 2px dashed var(--text-light);
-    color: var(--text-light);
-    background: transparent;
-    white-space: nowrap;
-    transition: all .3s;
-    font-family: inherit;
-  }
-  .day-chip.active {
-    background: var(--sun);
-    color: var(--text);
-    border: 2px solid var(--border);
-    transform: translateY(-2px);
-  }
-  .day-chip:hover {
-    border-color: var(--border);
-    color: var(--text);
-    background: #fef9ec;
-  }
-
-  /* ===== Container ===== */
-  .container { max-width: 640px; margin: 0 auto; padding: 0 16px; }
-
-  /* ===== Timeline ===== */
-  .timeline { max-width: 640px; margin: 0 auto; padding: 20px 16px; }
-  .timeline-item {
-    display: flex;
-    gap: 14px;
-    margin-bottom: 8px;
-    cursor: grab;
-    user-select: none;
-    animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-  .timeline-item.dragging { opacity: 0.4; }
-  .timeline-item.drag-over { border-top: 3px solid var(--coral); }
-  .time-col {
-    width: 60px;
-    text-align: right;
-    padding-top: 18px;
-    font-size: 0.8rem;
-    color: var(--text-light);
-    font-weight: 600;
-    flex-shrink: 0;
-  }
-  .dot-line {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 0;
-  }
-  .dot {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 3px solid var(--border);
-    flex-shrink: 0;
-    margin-top: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: #fff;
-  }
-  .line {
-    width: 0;
-    flex: 1;
-    min-height: 20px;
-    border-left: 2px dashed #ccc;
-  }
-  .card {
-    flex: 1;
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    padding: 16px;
-    border: 3px solid var(--border);
-    transition: transform .2s, box-shadow .2s;
-    position: relative;
-  }
-  .card:hover {
-    transform: translateY(-3px);
-    box-shadow: 4px 4px 0px var(--border);
-  }
-  .card h3 { font-size: 1rem; margin-bottom: 4px; color: var(--text); }
-  .card p { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; }
-  .card .tag {
-    display: inline-block;
-    font-size: 0.7rem;
-    padding: 2px 10px;
-    border-radius: 20px;
-    margin-right: 4px;
-    margin-top: 8px;
-    border: 2px solid var(--border);
-    font-weight: 600;
-  }
-  .card .must-badge {
-    position: absolute;
-    top: -8px;
-    right: 12px;
-    background: var(--coral);
-    color: #fff;
-    font-size: 0.65rem;
-    padding: 2px 10px;
-    border-radius: 10px;
-    border: 2px solid var(--border);
-    font-weight: 700;
-  }
-
-  /* Transport badge */
-  .transport-badge {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 0 4px 90px;
-    font-size: 0.75rem;
-    color: var(--text-light);
-  }
-  .transport-badge span {
-    padding: 2px 12px;
-    border-radius: 20px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    border: 2px solid var(--border);
-  }
-  .transport-badge .t-rail { background: var(--sky); color: var(--text); }
-  .transport-badge .t-bus { background: var(--leaf); color: var(--text); }
-  .transport-badge .t-walk { background: #fff; color: var(--text); }
-  .transport-badge .t-car { background: var(--sun); color: var(--text); }
-  .transport-badge .t-default { background: #f0ebe4; color: var(--text); }
-
-  /* Category colors */
-  .cat-food .dot { background: var(--coral); }
-  .cat-food .tag { background: #fde8e4; color: #c0564a; }
-  .cat-sight .dot { background: var(--sky); }
-  .cat-sight .tag { background: #dff0f9; color: #4a8fa8; }
-  .cat-shop .dot { background: #d4b5f7; }
-  .cat-shop .tag { background: #f0e6ff; color: #7c5aad; }
-  .cat-ski .dot { background: var(--leaf); }
-  .cat-ski .tag { background: #e6f5de; color: #5a8c4a; }
-  .cat-stay .dot { background: #ccc; }
-  .cat-stay .tag { background: #f0ebe4; color: var(--text-light); }
-  .cat-transport .dot { background: var(--sun); }
-  .cat-transport .tag { background: #fef3d6; color: #a07a2a; }
-
-  /* ===== Area Labels on Map ===== */
-  .area-label {
-    background: var(--card-bg);
-    border: 2.5px solid var(--border);
-    border-radius: 12px;
-    padding: 4px 12px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    white-space: nowrap;
-    box-shadow: 2px 2px 0px rgba(62,58,57,0.12);
-    text-align: center;
-    line-height: 1.4;
-  }
-  .area-label .area-sub {
-    font-size: 9px;
-    font-weight: 600;
-    color: var(--text-light);
-    display: block;
-  }
-  .area-label.area-sea {
-    background: #d4ecf7;
-    border-color: #8bbdd4;
-    color: #4a7a8f;
-    font-size: 12px;
-    border-radius: 20px;
-  }
-
-  /* ===== Map Header ===== */
-  .map-header {
-    position: relative;
-    border-bottom: 3px solid var(--border);
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    overflow: hidden;
-  }
-  .map-header .mini-map-wrap {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    border: 3px solid var(--border);
-    overflow: hidden;
-    flex-shrink: 0;
-    box-shadow: 3px 3px 0px rgba(62,58,57,0.15);
-  }
-  .map-header .mini-map-wrap #mini-map {
-    width: 100%;
-    height: 100%;
-  }
-  .map-header .map-title-area {
-    text-align: left;
-  }
-  .map-header .map-title-area h2 {
-    font-size: 1.2rem;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-  .map-header .map-title-area p {
-    font-size: 0.8rem;
-    color: var(--text-light);
-    line-height: 1.5;
-  }
-  .map-header .map-title-area .geo-tags {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-  }
-  .map-header .geo-tag {
-    font-size: 0.65rem;
-    padding: 2px 10px;
-    border-radius: 20px;
-    border: 2px solid var(--border);
-    font-weight: 600;
-    background: var(--card-bg);
-  }
-
-  /* ===== Map ===== */
-  #map { height: calc(100vh - 120px); width: 100%; border-top: 3px solid var(--border); }
-  .map-legend {
-    position: absolute;
-    bottom: 30px;
-    left: 10px;
-    background: var(--card-bg);
-    padding: 12px 16px;
-    border-radius: var(--radius);
-    border: 3px solid var(--border);
-    z-index: 800;
-    font-size: 0.75rem;
-  }
-  .map-legend div { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
-  .map-legend .legend-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border); }
-  .route-info-panel {
-    position: absolute;
-    top: 70px;
-    right: 10px;
-    width: 280px;
-    max-height: calc(100vh - 200px);
-    overflow-y: auto;
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    border: 3px solid var(--border);
-    z-index: 800;
-    padding: 16px;
-  }
-  .route-info-panel h3 { font-size: 0.9rem; color: var(--coral); margin-bottom: 10px; font-weight: 700; }
-  .route-item { padding: 8px 0; border-bottom: 2px dashed #eee; font-size: 0.8rem; }
-  .route-item:last-child { border: none; }
-  .route-from-to { color: var(--text); font-weight: 600; }
-  .route-detail { color: var(--text-light); margin-top: 2px; }
-
-  /* ===== Modal ===== */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(62,58,57,.4);
-    z-index: 2000;
-    justify-content: center;
-    align-items: center;
-    backdrop-filter: blur(4px);
-  }
-  .modal-overlay.show { display: flex; }
-  .modal {
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    border: 3px solid var(--border);
-    padding: 24px;
-    width: 90%;
-    max-width: 460px;
-  }
-  .modal h2 { margin-bottom: 16px; font-size: 1.1rem; color: var(--coral); font-weight: 700; }
-  .modal label { display: block; font-size: 0.8rem; color: var(--text-light); margin: 10px 0 4px; }
-  .modal input, .modal select, .modal textarea {
-    width: 100%;
-    padding: 10px;
-    border-radius: 12px;
-    border: 2px solid #ddd;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 0.9rem;
-    font-family: inherit;
-  }
-  .modal input:focus, .modal select:focus, .modal textarea:focus {
-    outline: none;
-    border-color: var(--coral);
-  }
-  .modal textarea { height: 60px; resize: vertical; }
-  .modal-btns { display: flex; gap: 10px; margin-top: 16px; }
-  .modal-btns button {
-    flex: 1;
-    padding: 10px;
-    border-radius: 12px;
-    border: 2px solid var(--border);
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: transform 0.15s;
-  }
-  .modal-btns button:hover { transform: translateY(-2px); }
-  .btn-save { background: var(--sun); color: var(--text); }
-  .btn-cancel { background: var(--card-bg); color: var(--text); }
-  .btn-delete { background: var(--coral); color: #fff; }
-
-  .btn-add {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--coral);
-    color: #fff;
-    border: 3px solid var(--border);
-    font-size: 28px;
-    cursor: pointer;
-    z-index: 999;
-    box-shadow: 3px 3px 0px var(--border);
-    transition: transform 0.15s;
-    font-family: inherit;
-  }
-  .btn-add:hover { transform: translateY(-3px); box-shadow: 3px 6px 0px var(--border); }
-
-  /* Leaflet custom marker */
-  .custom-marker { background: none; border: none; }
-  .marker-pin {
-    width: 30px;
-    height: 30px;
-    border-radius: 50% 50% 50% 0;
-    transform: rotate(-45deg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid var(--border);
-    box-shadow: 2px 2px 0px rgba(0,0,0,.2);
-  }
-  .marker-pin span { transform: rotate(45deg); font-size: 14px; }
-  .marker-label {
-    position: absolute;
-    top: -8px;
-    left: 36px;
-    white-space: nowrap;
-    background: var(--card-bg);
-    border: 2px solid var(--border);
-    padding: 2px 10px;
-    border-radius: 10px;
-    font-size: 0.75rem;
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  /* ===== Flight Cards in Hero ===== */
-  .flight-cards {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 16px;
-    position: relative;
-    z-index: 2;
-  }
-  .flight-card {
-    background: var(--card-bg);
-    border: 2.5px solid var(--border);
-    border-radius: 16px;
-    padding: 10px 18px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.78rem;
-    box-shadow: 2px 2px 0px rgba(62,58,57,0.12);
-    min-width: 220px;
-  }
-  .flight-card .flight-icon {
-    font-size: 1.3rem;
-    flex-shrink: 0;
-  }
-  .flight-card .flight-info { text-align: left; }
-  .flight-card .flight-label {
-    font-weight: 700;
-    font-size: 0.7rem;
-    color: var(--coral);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .flight-card .flight-route {
-    color: var(--text);
-    font-weight: 600;
-    font-size: 0.82rem;
-  }
-  .flight-card .flight-time {
-    color: var(--text-light);
-    font-size: 0.72rem;
-  }
-
-  /* ===== Checklist ===== */
-  .checklist-section {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 20px 16px;
-  }
-  .checklist-group {
-    background: var(--card-bg);
-    border: 3px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 16px;
-  }
-  .checklist-group h3 {
-    font-size: 1rem;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 2px dashed #ddd;
-  }
-  .checklist-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 0;
-    font-size: 0.88rem;
-    border-bottom: 1px solid #f0ebe4;
-    cursor: pointer;
-    transition: opacity 0.2s;
-  }
-  .checklist-item:last-child { border-bottom: none; }
-  .checklist-item input[type="checkbox"] {
-    display: none;
-  }
-  .checklist-item .check-box {
-    width: 22px;
-    height: 22px;
-    border: 2.5px solid var(--border);
-    border-radius: 6px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg);
-    transition: all 0.2s;
-    font-size: 14px;
-  }
-  .checklist-item.checked .check-box {
-    background: var(--leaf);
-    color: #fff;
-  }
-  .checklist-item.checked .check-text {
-    text-decoration: line-through;
-    color: var(--text-light);
-  }
-  .check-text { flex: 1; }
-  .check-note {
-    font-size: 0.72rem;
-    color: var(--text-light);
-    margin-left: 32px;
-    margin-top: -4px;
-    padding-bottom: 4px;
-  }
-
-  /* ===== Hotel & Transport Tab ===== */
-  .hotel-section {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 20px 16px;
-  }
-  .hotel-card {
-    background: var(--card-bg);
-    border: 3px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 16px;
-    position: relative;
-  }
-  .hotel-card h3 {
-    font-size: 1rem;
-    margin-bottom: 8px;
-  }
-  .hotel-card .hotel-status {
-    display: inline-block;
-    font-size: 0.65rem;
-    padding: 2px 10px;
-    border-radius: 20px;
-    border: 2px solid var(--border);
-    font-weight: 700;
-    position: absolute;
-    top: 16px;
-    right: 16px;
-  }
-  .hotel-status.pending { background: var(--sun); color: var(--text); }
-  .hotel-status.booked { background: var(--leaf); color: #fff; }
-  .hotel-detail {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    padding: 6px 0;
-    font-size: 0.82rem;
-    color: var(--text-light);
-  }
-  .hotel-detail .icon { flex-shrink: 0; width: 20px; text-align: center; }
-  .hotel-map-wrap {
-    width: 100%;
-    height: 200px;
-    border-radius: 16px;
-    border: 3px solid var(--border);
-    overflow: hidden;
-    margin-top: 12px;
-  }
-  .hotel-map-wrap .hotel-map { width: 100%; height: 100%; }
-  .transport-info-card {
-    background: var(--card-bg);
-    border: 3px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 16px;
-  }
-  .transport-info-card h3 {
-    font-size: 1rem;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 2px dashed #ddd;
-  }
-  .transport-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid #f0ebe4;
-    font-size: 0.82rem;
-  }
-  .transport-row:last-child { border-bottom: none; }
-  .transport-row .t-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
-  .transport-row .t-title { font-weight: 700; color: var(--text); }
-  .transport-row .t-desc { color: var(--text-light); margin-top: 2px; line-height: 1.5; }
-  .transport-row .t-tag {
-    display: inline-block;
-    font-size: 0.65rem;
-    padding: 1px 8px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-    margin-top: 4px;
-    font-weight: 600;
-  }
-
-  /* ===== Footer ===== */
-  .footer {
-    text-align: center;
-    padding: 20px;
-    color: var(--text-light);
-    font-size: 0.75rem;
-    border-top: 2px dashed #ddd;
-    margin-top: 20px;
-  }
-
-  @media (max-width: 600px) {
-    .time-col { width: 46px; font-size: 0.7rem; }
-    .card { padding: 12px; }
-    .route-info-panel { width: 200px; font-size: 0.75rem; padding: 10px; }
-    .hero h1 { font-size: 1.4rem; }
-  }
-</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Hero Banner -->
-<div class="hero">
-  <div class="hero-cloud cloud1"></div>
-  <div class="hero-cloud cloud2"></div>
-  <div class="hero-cloud cloud3"></div>
-  <div class="hero-sun"></div>
-  <div class="hero-plane">✈️</div>
-  <h1>🇰🇷 釜山五日遊</h1>
-  <p class="subtitle">冬日釜山・美食 × 滑雪 × 海景</p>
-  <div class="dates">📅 2027 / 1 / 20 (三) – 1 / 24 (日)</div>
-  <div class="flight-cards">
-    <div class="flight-card">
-      <div class="flight-icon">🛫</div>
-      <div class="flight-info">
-        <div class="flight-label">去程 1/20 (三)</div>
-        <div class="flight-route">桃園 TPE → 金海 PUS</div>
-        <div class="flight-time">02:40 出發 → 06:10 抵達</div>
-      </div>
-    </div>
-    <div class="flight-card">
-      <div class="flight-icon">🛬</div>
-      <div class="flight-info">
-        <div class="flight-label">回程 1/24 (日)</div>
-        <div class="flight-route">金海 PUS → 桃園 TPE</div>
-        <div class="flight-time">21:50 出發 → 23:40 抵達</div>
-      </div>
+<header class="hero">
+  <div class="hero-doodles" aria-hidden="true"><span>☁️</span><span>⛵</span><span>🐟</span><span>☁️</span></div>
+  <div class="hero-inner">
+    <div class="hero-tag">BUSAN · 부산</div>
+    <h1>釜山五日遊</h1>
+    <div class="hero-date">2027 / 1 / 20 (三) – 1 / 24 (日)</div>
+    <div class="hero-row">
+      <span class="pill" id="countdown"></span>
+      <span class="pill">👭 姊・尊・盧</span>
+      <span class="pill sync" id="sync-pill">…</span>
     </div>
   </div>
-  <div class="hero-wave">
-    <svg viewBox="0 0 1200 30" preserveAspectRatio="none">
-      <path d="M0,15 Q150,0 300,15 T600,15 T900,15 T1200,15 L1200,30 L0,30 Z" fill="#FFFCF6"/>
-    </svg>
+  <svg class="hero-wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,20 C100,0 200,40 300,20 S500,0 600,20 S800,40 900,20 S1100,0 1200,20 L1200,40 L0,40 Z"/>
+  </svg>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="flight">✈️<span>航班住宿</span></button>
+  <button data-tab="days">📅<span>每日行程</span></button>
+  <button data-tab="map">🗺️<span>地圖</span></button>
+  <button data-tab="transport">🚇<span>交通</span></button>
+  <button data-tab="money">💰<span>記帳</span></button>
+  <button data-tab="pack">🧳<span>行前準備</span></button>
+  <button data-tab="spots">🍜<span>美食打卡</span></button>
+  <button data-tab="info">💡<span>實用資訊</span></button>
+</nav>
+
+<main>
+
+<!-- ✈️ 航班住宿 -->
+<section id="tab-flight" class="tab">
+  <h2 class="sec-title">✈️ 航班</h2>
+  <div id="flight-list" class="stack"></div>
+  <h2 class="sec-title">🏨 住宿</h2>
+  <div id="hotel-list" class="stack"></div>
+  <div class="card map-card"><div id="hotel-map" class="leaf-map short"></div></div>
+</section>
+
+<!-- 📅 每日行程 -->
+<section id="tab-days" class="tab">
+  <div class="day-chips" id="day-chips"></div>
+  <div id="day-head"></div>
+  <div id="timeline" class="timeline"></div>
+</section>
+
+<!-- 🗺️ 地圖 -->
+<section id="tab-map" class="tab">
+  <div class="day-chips" id="map-chips"></div>
+  <div class="card map-card"><div id="big-map" class="leaf-map tall"></div></div>
+  <div class="legend" id="legend"></div>
+  <div id="map-list" class="stack"></div>
+</section>
+
+<!-- 🚇 交通 -->
+<section id="tab-transport" class="tab">
+  <h2 class="sec-title">🎫 Visit Busan Pass 怎麼用</h2>
+  <div class="card">
+    <div class="row-item"><span class="ri-ic">1️⃣</span><div><b>Day 2 約 10:00 在 Skyline Luge 第一次掃碼啟用</b><p>24 小時內有效，Day 3 約 10:00 到期</p></div></div>
+    <div class="row-item"><span class="ri-ic">2️⃣</span><div><b>Day 2 用掉：</b><p>Skyline Luge → 海邊小火車（青沙浦 → 松亭）→ Spa Land</p></div></div>
+    <div class="row-item"><span class="ri-ic">3️⃣</span><div><b>Day 3 一早：松島纜車</b><p>⚠️ 要在 pass 到期前掃碼</p></div></div>
+    <div class="row-item"><span class="ri-ic">🚫</span><div><b>不能用 pass</b><p>天空膠囊（已訂，3 人一台 ₩45,000）、Yacht Holic 夜間遊艇（約 ₩30,000／人）</p></div></div>
   </div>
-</div>
 
-<!-- Tabs -->
-<div class="tab-bar">
-  <button class="tab-btn active" onclick="switchTab('itinerary')">📋 行程表</button>
-  <button class="tab-btn" onclick="switchTab('map')">🗺️ 地圖總覽</button>
-  <button class="tab-btn" onclick="switchTab('hotel')">🏨 住宿交通</button>
-  <button class="tab-btn" onclick="switchTab('checklist')">✅ 準備清單</button>
-</div>
-
-<!-- Tab 1: Itinerary -->
-<div id="tab-itinerary" class="tab-content active">
-  <div class="day-bar" id="day-bar"></div>
-  <div class="timeline" id="timeline"></div>
-  <div class="footer">✨ 雙擊景點可編輯 · 拖曳可排序 ✨</div>
-  <button class="btn-add" onclick="openAddModal()" title="新增景點">+</button>
-</div>
-
-<!-- Tab 2: Map -->
-<div id="tab-map" class="tab-content">
-  <!-- Map Header with real mini map -->
-  <div class="map-header">
-    <div class="mini-map-wrap">
-      <div id="mini-map"></div>
-    </div>
-    <div class="map-title-area">
-      <h2>🗺️ 釜山五日遊 · 地理總覽</h2>
-      <p>位於韓國東南端，依山傍海的港灣城市</p>
-      <div class="geo-tags">
-        <span class="geo-tag">🌊 東海岸</span>
-        <span class="geo-tag">⛰️ 金井山</span>
-        <span class="geo-tag">🏖️ 海雲台</span>
-        <span class="geo-tag">🌉 廣安大橋</span>
-      </div>
-    </div>
+  <h2 class="sec-title">✈️ 機場交通</h2>
+  <div class="card">
+    <h3>Day 1：金海機場 → 海雲台</h3>
+    <div class="row-item"><span class="ri-ic">🚈</span><div><b>輕軌＋地鐵（行程預設）</b><p>機場站搭釜山金海輕軌到沙上站 → 地鐵 2 號線到海雲台站，約 70 分鐘</p></div></div>
+    <div class="row-item"><span class="ri-ic">🚕</span><div><b>計程車</b><p>最快、行李多最輕鬆，3 人分攤</p></div></div>
+  </div>
+  <div class="card">
+    <h3>Day 5：凡一飯店 → 金海機場</h3>
+    <div class="row-item"><span class="ri-ic">🚇</span><div><b>地鐵＋輕軌</b><p>1 號線到西面 → 2 號線到沙上 → 輕軌到機場，約 50～60 分鐘</p></div></div>
+    <div class="row-item"><span class="ri-ic">🚕</span><div><b>計程車</b><p>帶著伴手禮比較方便</p></div></div>
+    <p class="hint">⚠️ 最晚 18:50 從飯店出發（21:50 起飛）</p>
   </div>
 
-  <div class="day-bar" id="map-day-bar"></div>
-  <div style="position: relative;">
-    <div id="map"></div>
-    <div class="map-legend">
-      <div><div class="legend-dot" style="background:var(--coral)"></div> 美食</div>
-      <div><div class="legend-dot" style="background:var(--sky)"></div> 景點</div>
-      <div><div class="legend-dot" style="background:#d4b5f7"></div> 購物</div>
-      <div><div class="legend-dot" style="background:var(--leaf)"></div> 滑雪</div>
-      <div><div class="legend-dot" style="background:var(--sun)"></div> 交通</div>
+  <h2 class="sec-title">🚇 市區交通</h2>
+  <div class="card">
+    <div class="row-item"><span class="ri-ic">🚇</span><div><b>釜山地鐵</b><p>主要交通工具。西面站是 1、2 號線轉乘站；凡一飯店在 1 號線上，到西面 2 站</p></div></div>
+    <div class="row-item"><span class="ri-ic">💳</span><div><b>T-money 交通卡</b><p>地鐵、公車、便利商店都能用，有轉乘優惠；機場便利商店可買可儲值</p></div></div>
+    <div class="row-item"><span class="ri-ic">🚌</span><div><b>市區公車</b><p>到地鐵不到的地方，例如甘川文化村、白淺灘</p></div></div>
+    <div class="row-item"><span class="ri-ic">🚕</span><div><b>計程車／Kakao T</b><p>3 人分攤很划算；用 Kakao T 叫車免溝通。深夜有加成</p></div></div>
+    <p class="hint">票價常調整，以現場為準</p>
+  </div>
+
+  <h2 class="sec-title">📋 每日交通摘要</h2>
+  <div id="transport-days" class="card"></div>
+</section>
+
+<!-- 💰 記帳 -->
+<section id="tab-money" class="tab">
+  <div class="card">
+    <h3>➕ 新增一筆</h3>
+    <form id="exp-form" class="form-grid" autocomplete="off">
+      <label>日期<select name="date" id="exp-date"></select></label>
+      <label>誰付款<select name="payer" id="exp-payer"></select></label>
+      <label class="span2">項目<input name="item" required placeholder="例如：人蔘雞湯"></label>
+      <label>分類<select name="cat" id="exp-cat"></select></label>
+      <label id="exp-cat-custom-wrap" hidden>自訂分類<input name="catCustom" placeholder="輸入分類"></label>
+      <label>分攤<select name="split"><option value="all">三人平分</option><option value="self">只算付款人</option></select></label>
+      <label>金額<input name="amount" type="number" inputmode="decimal" min="0" step="any" required placeholder="0"></label>
+      <label>幣別<select name="currency"><option value="KRW">₩ 韓元</option><option value="TWD">NT$ 台幣</option></select></label>
+      <button class="btn primary span2" type="submit">記一筆</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="between"><h3>📊 總計</h3>
+      <label class="rate">1 台幣 = <input id="rate" type="number" inputmode="decimal" step="any" min="0" placeholder="?"> 韓元</label>
     </div>
-    <div class="route-info-panel" id="route-panel">
-      <h3>🚗 交通資訊</h3>
-      <div id="route-list"></div>
+    <div id="exp-summary"></div>
+  </div>
+
+  <div class="card">
+    <h3>🤝 誰該給誰</h3>
+    <div id="exp-settle"></div>
+  </div>
+
+  <div class="between list-head"><h2 class="sec-title">🧾 明細</h2>
+    <select id="exp-filter" class="mini-select"><option value="">全部日期</option></select>
+  </div>
+  <div id="exp-list" class="stack"></div>
+</section>
+
+<!-- 🧳 行前準備 -->
+<section id="tab-pack" class="tab">
+  <div class="card" id="pack-progress"></div>
+  <div id="pack-list" class="stack"></div>
+  <div class="card">
+    <h3>➕ 新增項目</h3>
+    <form id="pack-form" class="form-grid" autocomplete="off">
+      <label class="span2">項目<input name="text" required placeholder="例如：暖暖包"></label>
+      <label>分類<select name="cat" id="pack-cat"></select></label>
+      <label>類型<select name="shared"><option value="">每人各自準備</option><option value="1">大家共用／一人完成就好</option></select></label>
+      <label class="span2">備註<input name="note" placeholder="選填"></label>
+      <button class="btn primary span2" type="submit">新增</button>
+    </form>
+  </div>
+</section>
+
+<!-- 🍜 美食打卡 -->
+<section id="tab-spots" class="tab">
+  <div class="day-chips" id="spot-filter"></div>
+  <div id="spot-list" class="stack"></div>
+  <div class="card">
+    <h3>➕ 新增想去的地方</h3>
+    <form id="spot-form" class="form-grid" autocomplete="off">
+      <label class="span2">名稱<input name="name" required placeholder="例如：豬肉湯飯"></label>
+      <label>類型<select name="type"><option value="food">🍜 美食</option><option value="photo">📸 打卡</option></select></label>
+      <label>哪一天<select name="day" id="spot-day"></select></label>
+      <label class="span2">地點<input name="area" placeholder="例如：西面"></label>
+      <label class="span2">備註<input name="note" placeholder="選填"></label>
+      <button class="btn primary span2" type="submit">新增</button>
+    </form>
+  </div>
+</section>
+
+<!-- 💡 實用資訊 -->
+<section id="tab-info" class="tab">
+  <div class="card">
+    <h3>🆘 緊急電話（韓國）</h3>
+    <div class="phone-grid">
+      <a href="tel:112" class="phone"><b>112</b><span>報警</span></a>
+      <a href="tel:119" class="phone"><b>119</b><span>火警／救護車</span></a>
+      <a href="tel:1330" class="phone"><b>1330</b><span>觀光諮詢熱線（有中文）</span></a>
     </div>
   </div>
-</div>
-
-<!-- Tab 3: Hotel & Transport -->
-<div id="tab-hotel" class="tab-content">
-  <div class="hotel-section">
-
-    <!-- 住宿資訊 -->
-    <div class="hotel-card">
-      <span class="hotel-status pending">暫定</span>
-      <h3>🏨 住宿一：海雲台 Kolon Seacloud Hotel（Day 1）</h3>
-      <div class="hotel-detail"><span class="icon">📅</span> 1/20 (三) 入住 → 1/21 (四) 退房，共 1 晚</div>
-      <div class="hotel-detail"><span class="icon">📍</span> <a href="https://maps.app.goo.gl/E6F17TxBs3YvVyHbA" target="_blank">287 Haeundaehaebyeon-ro, Haeundae-gu（해운대해변로 287）</a></div>
-      <div class="hotel-detail"><span class="icon">🛎️</span> 櫃台在 4 樓（프론트 4층）</div>
-      <div class="hotel-detail"><span class="icon">👥</span> 3 人</div>
-      <div class="hotel-detail"><span class="icon">💡</span> 就在海雲台海灘旁，步行到海雲台市場、海雲台站約 10 分鐘</div>
-    </div>
-
-    <div class="hotel-card" style="margin-top:16px;">
-      <span class="hotel-status pending">暫定</span>
-      <h3>🏨 住宿二：Allzib Archive 4H Busan（Day 2–4）</h3>
-      <div class="hotel-detail"><span class="icon">📅</span> 1/21 (四) 入住 → 1/24 (日) 退房，共 3 晚</div>
-      <div class="hotel-detail"><span class="icon">📍</span> <a href="https://maps.app.goo.gl/RyamxX5CbStCNqWG8" target="_blank">15 Jayupyeonghwa-ro, Busanjin-gu（자유평화로 15）</a></div>
-      <div class="hotel-detail"><span class="icon">🚇</span> 在凡一站／凡內谷站一帶（1號線），離西面站 2 站，約 2 公里</div>
-      <div class="hotel-detail"><span class="icon">👥</span> 3 人</div>
-      <div class="hotel-detail"><span class="icon">💡</span> 去南浦、札嘎其、富平夜市都在 1 號線上，很方便；到西面搭 1 號線 2 站或計程車約 10 分鐘</div>
-    </div>
-
-    <div class="hotel-map-wrap" style="margin-top:16px;">
-      <div id="hotel-map" class="hotel-map"></div>
-    </div>
-
-    <!-- 交通攻略 -->
-    <div class="transport-info-card">
-      <h3>🚇 市區交通</h3>
-      <div class="transport-row">
-        <span class="t-icon">🚈</span>
-        <div>
-          <div class="t-title">釜山地鐵</div>
-          <div class="t-desc">最主要的交通工具，共 4 條線<br>西面站是 1 號線＆2 號線轉運站</div>
-          <span class="t-tag" style="background:#dff0f9;">基本票價 ₩1,450</span>
-        </div>
-      </div>
-      <div class="transport-row">
-        <span class="t-icon">💳</span>
-        <div>
-          <div class="t-title">T-money 交通卡</div>
-          <div class="t-desc">機場便利商店購買（₩2,500 空卡）<br>地鐵、公車、便利商店都能用，有轉乘優惠</div>
-          <span class="t-tag" style="background:#e6f5de;">必備</span>
-        </div>
-      </div>
-      <div class="transport-row">
-        <span class="t-icon">🚌</span>
-        <div>
-          <div class="t-title">市區公車</div>
-          <div class="t-desc">到甘川文化村、海東龍宮寺等地鐵不到的景點</div>
-          <span class="t-tag" style="background:#fef3d6;">₩1,300</span>
-        </div>
-      </div>
-      <div class="transport-row">
-        <span class="t-icon">🚕</span>
-        <div>
-          <div class="t-title">計程車 / KakaoTaxi</div>
-          <div class="t-desc">3 人分攤很划算，起步價 ₩4,800<br>深夜加成 20%，建議用 APP 叫車</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 機場交通 -->
-    <div class="transport-info-card">
-      <h3>✈️ 機場 → 海雲台（Day 1 抵達）</h3>
-      <div class="transport-row">
-        <span class="t-icon">🚌</span>
-        <div>
-          <div class="t-title">機場利木津巴士（推薦）</div>
-          <div class="t-desc">金海機場 → 海雲台，直達不用轉車<br>約 60 分鐘，₩7,000</div>
-          <span class="t-tag" style="background:#fef3d6;">最輕鬆</span>
-        </div>
-      </div>
-      <div class="transport-row">
-        <span class="t-icon">🚈</span>
-        <div>
-          <div class="t-title">輕軌＋地鐵</div>
-          <div class="t-desc">金海機場 → 輕軌到沙上站 → 地鐵2號線到海雲台<br>約 70 分鐘，₩2,350</div>
-          <span class="t-tag" style="background:#dff0f9;">最省錢</span>
-        </div>
-      </div>
-      <div class="transport-row">
-        <span class="t-icon">🚕</span>
-        <div>
-          <div class="t-title">計程車</div>
-          <div class="t-desc">到海雲台約 ₩30,000–35,000<br>3 人分攤約每人 ₩10,000–12,000</div>
-          <span class="t-tag" style="background:#f0e6ff;">最快 40 分鐘</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="transport-info-card">
-      <h3>✈️ 西面 → 機場（Day 5 離開）</h3>
-      <div class="transport-row">
-        <span class="t-icon">🚈</span>
-        <div>
-          <div class="t-title">地鐵＋輕軌（推薦）</div>
-          <div class="t-desc">西面 → 地鐵2號線到沙上站 → 輕軌到金海機場<br>約 40 分鐘，₩2,050</div>
-          <span class="t-tag" style="background:#dff0f9;">最省錢</span>
-        </div>
-      </div>
-      <div class="transport-row">
-        <span class="t-icon">🚕</span>
-        <div>
-          <div class="t-title">計程車</div>
-          <div class="t-desc">西面到機場約 ₩20,000–25,000<br>3 人分攤約每人 ₩7,000–8,000</div>
-          <span class="t-tag" style="background:#f0e6ff;">最快 25 分鐘</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 各日交通摘要 -->
-    <div class="transport-info-card">
-      <h3>📋 每日交通摘要</h3>
-      <div class="transport-row">
-        <span class="t-icon">1️⃣</span>
-        <div>
-          <div class="t-title">Day 1 — 機場→海雲台→廣安里（住海雲台）</div>
-          <div class="t-desc">輕軌＋地鐵到海雲台寄行李，海雲台市場→新世界百貨，晚上二選一：夜間遊艇 或 廣安里海水浴場／廣安大橋</div>
-        </div>
-      </div>
-      <div class="transport-row">
-        <span class="t-icon">2️⃣</span>
-        <div>
-          <div class="t-title">Day 2 — 通行證日，東釜山→海雲台→西面（換住西面）</div>
-          <div class="t-desc">Luge 啟用 Pass→Outlets 午餐→14:00 天空膠囊（已訂）→海邊小火車→Spa Land→夜間遊艇（自費，備案：釜山塔），晚上回海雲台拿行李，地鐵到西面 check-in</div>
-        </div>
-      </div>
-      <div class="transport-row">
-        <span class="t-icon">3️⃣</span>
-        <div>
-          <div class="t-title">Day 3 — 西面→松島→甘川→南浦洞→影島</div>
-          <div class="t-desc">一早先搭松島纜車（Pass 約 10:00 到期），再到甘川、南浦洞、白淺灘＋Cafe Age，晚上樂天光復店＋富平罐頭夜市</div>
-        </div>
-      </div>
-      <div class="transport-row">
-        <span class="t-icon">4️⃣</span>
-        <div>
-          <div class="t-title">Day 4 — 西面→滑雪場→西面</div>
-          <div class="t-desc">包車或接駁巴士來回（約90分鐘單程），晚上西面烤肉＋地下街</div>
-        </div>
-      </div>
-      <div class="transport-row">
-        <span class="t-icon">5️⃣</span>
-        <div>
-          <div class="t-title">Day 5 — 西面→南浦洞→西面→機場</div>
-          <div class="t-desc">早上醫美，再逛光復路、樂天補貨，有時間去國際市場，最晚 18:50 從飯店出發，地鐵＋輕軌到機場</div>
-        </div>
-      </div>
-    </div>
-
+  <div class="card">
+    <h3>🧣 天氣＆穿搭</h3>
+    <p>1 月是釜山最冷的時候，海邊風很大，洋蔥式穿法最方便。Day 4 滑雪場在山上會更冷，發熱衣、手套、毛帽一定要帶。</p>
   </div>
-  <div class="footer">📍 訂好兩間飯店後記得更新住宿資訊</div>
-</div>
-
-<!-- Tab 4: Checklist -->
-<div id="tab-checklist" class="tab-content">
-  <div class="checklist-section">
-
-    <div class="checklist-group">
-      <h3>📄 證件＆文件</h3>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-passport">
-        <div class="check-box"></div>
-        <span class="check-text">護照（效期6個月以上）</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-ticket">
-        <div class="check-box"></div>
-        <span class="check-text">機票電子憑證</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-hotel">
-        <div class="check-box"></div>
-        <span class="check-text">飯店訂房確認信</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-insurance">
-        <div class="check-box"></div>
-        <span class="check-text">旅遊保險</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-keta">
-        <div class="check-box"></div>
-        <span class="check-text">K-ETA 電子旅行許可</span>
-      </div>
-    </div>
-
-    <div class="checklist-group">
-      <h3>💰 金錢＆通訊</h3>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-won">
-        <div class="check-box"></div>
-        <span class="check-text">換韓元</span>
-      </div>
-      <div class="check-note">建議在台灣先換少量，到釜山南浦洞換匯所匯率更好</div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-card">
-        <div class="check-box"></div>
-        <span class="check-text">信用卡（海外回饋高的）</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-sim">
-        <div class="check-box"></div>
-        <span class="check-text">韓國 SIM卡 / eSIM / WiFi機</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-tmoney">
-        <div class="check-box"></div>
-        <span class="check-text">T-money 交通卡</span>
-      </div>
-      <div class="check-note">可在機場便利商店購買，搭地鐵公車都用得到</div>
-    </div>
-
-    <div class="checklist-group">
-      <h3>🧳 行李＆衣物</h3>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-coat">
-        <div class="check-box"></div>
-        <span class="check-text">厚外套 / 羽絨衣</span>
-      </div>
-      <div class="check-note">1月釜山約 -3°C ~ 5°C，滑雪更冷</div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-warm">
-        <div class="check-box"></div>
-        <span class="check-text">發熱衣、圍巾、手套、毛帽</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-shoes">
-        <div class="check-box"></div>
-        <span class="check-text">防滑保暖鞋</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-toiletry">
-        <div class="check-box"></div>
-        <span class="check-text">盥洗用品＆保養品</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-charger">
-        <div class="check-box"></div>
-        <span class="check-text">充電器＆行動電源</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-adapter">
-        <div class="check-box"></div>
-        <span class="check-text">韓國轉接頭（圓形雙孔）</span>
-      </div>
-    </div>
-
-    <div class="checklist-group">
-      <h3>🎿 滑雪＆預約</h3>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-ski">
-        <div class="check-box"></div>
-        <span class="check-text">預訂滑雪一日套裝（KKday / Klook）</span>
-      </div>
-      <div class="check-note">含接駁巴士＋裝備租借＋纜車票</div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-visitpass">
-        <div class="check-box"></div>
-        <span class="check-text">購買 Visit Busan Pass 24hr（約 NT$1,300）</span>
-      </div>
-      <div class="check-note">Day 2 約 10:00 在 Luge 啟用：Luge → 海邊小火車 → Spa Land →（備案：釜山塔）→ Day 3 松島纜車（10:00 前）</div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-luge">
-        <div class="check-box"></div>
-        <span class="check-text">Skyline Luge 線上預約</span>
-      </div>
-      <div class="check-note">建議提前預約時段，現場可能排很久</div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-blueline">
-        <div class="check-box"></div>
-        <span class="check-text">Blue Line Park 天空膠囊線上預約</span>
-      </div>
-      <div class="check-note">上官網搜尋 Blue Line Park 預定，容易滿！尾浦→青沙浦，3人一台 ₩45,000</div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-yacht">
-        <div class="check-box"></div>
-        <span class="check-text">Yacht Holic 夜間遊艇預約</span>
-      </div>
-      <div class="check-note">不能用 pass，自費約 ₩30,000/人；確認在哪裡上船</div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-clinic">
-        <div class="check-box"></div>
-        <span class="check-text">醫美診所預約（Day 5）</span>
-      </div>
-      <div class="check-note">大約留 2～3 小時，最晚 18:50 要從飯店（凡一）出發去機場</div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-sunscreen">
-        <div class="check-box"></div>
-        <span class="check-text">防曬＆太陽眼鏡（滑雪用）</span>
-      </div>
-    </div>
-
-    <div class="checklist-group">
-      <h3>📱 實用 APP</h3>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-naver">
-        <div class="check-box"></div>
-        <span class="check-text">Naver Map（韓國地圖必備）</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-papago">
-        <div class="check-box"></div>
-        <span class="check-text">Papago 翻譯</span>
-      </div>
-      <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-kakao">
-        <div class="check-box"></div>
-        <span class="check-text">KakaoTaxi（叫車用）</span>
-      </div>
-    </div>
-
+  <div class="card">
+    <h3>💱 換錢</h3>
+    <p>機場先換少量韓元應急；大筆換錢在 Day 3 的南浦洞換錢所，匯率比較好。</p>
   </div>
-  <div class="footer">✅ 勾選狀態會自動儲存</div>
-</div>
+  <div class="card">
+    <h3>🧾 退稅</h3>
+    <p>購物滿一定金額可以退稅，結帳時要出示<b>護照</b>。百貨公司（新世界、樂天）可以辦理，細節以店家公告為準。</p>
+  </div>
+  <div class="card">
+    <h3>🔌 電壓插頭</h3>
+    <p>韓國是 220V、圓形雙孔插頭，記得帶轉接頭。</p>
+  </div>
+  <div class="card">
+    <h3>🗣️ 常用韓文</h3>
+    <div id="phrases" class="phrases"></div>
+  </div>
+  <div class="card">
+    <h3>📱 實用 APP</h3>
+    <div class="row-item"><span class="ri-ic">🗺️</span><div><b>Naver Map</b><p>韓國找路必備，Google 地圖在韓國步行／開車導航不完整</p></div></div>
+    <div class="row-item"><span class="ri-ic">💬</span><div><b>Papago</b><p>翻譯，可以拍照翻菜單</p></div></div>
+    <div class="row-item"><span class="ri-ic">🚕</span><div><b>Kakao T</b><p>叫計程車</p></div></div>
+  </div>
+</section>
 
-<!-- Edit/Add Modal -->
-<div class="modal-overlay" id="modal">
-  <div class="modal">
-    <h2 id="modal-title">編輯景點</h2>
-    <label>名稱</label><input id="m-name" placeholder="景點名稱" />
-    <label>時間</label><input id="m-time" placeholder="09:00" />
-    <label>描述</label><textarea id="m-desc" placeholder="景點描述"></textarea>
-    <label>分類</label>
-    <select id="m-cat">
-      <option value="sight">景點</option>
-      <option value="food">美食</option>
-      <option value="shop">購物</option>
-      <option value="ski">滑雪</option>
-      <option value="stay">住宿</option>
-      <option value="transport">交通</option>
-    </select>
-    <label>緯度</label><input id="m-lat" type="number" step="0.0001" />
-    <label>經度</label><input id="m-lng" type="number" step="0.0001" />
-    <label>到下一站交通</label><input id="m-transport" placeholder="地鐵 15分鐘" />
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="closeModal()">取消</button>
-      <button class="btn-delete" id="btn-del" onclick="deleteSpot()">刪除</button>
-      <button class="btn-save" onclick="saveSpot()">儲存</button>
-    </div>
+</main>
+
+<footer class="foot">🌊 釜山五日遊 · 記帳、行前準備、美食打卡三人共編</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <h3 id="modal-title"></h3>
+    <form id="modal-form" class="form-grid" autocomplete="off"></form>
   </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-// ===== DATA =====
-const COLORS = { food:'#F2A497', sight:'#A8D3E6', shop:'#d4b5f7', ski:'#B9DAA5', stay:'#ccc', transport:'#F6D27A' };
-const CAT_LABEL = { food:'美食', sight:'景點', shop:'購物', ski:'滑雪', stay:'住宿', transport:'交通' };
-const ICONS = { food:'🍜', sight:'📸', shop:'🛍️', ski:'⛷️', stay:'🏨', transport:'🚌' };
-
-let tripData = [
-  // ===== Day 1 (1/20 三) — 海雲台＋東釜山 =====
-  { day:1, time:'06:10', name:'抵達金海機場', desc:'桃園 02:40 起飛 → 金海 06:10 抵達\n🛂 入境＋領行李約 1 小時\n💰 機場先換少量韓元（約₩100,000–150,000）\n搭輕軌＋地鐵前往海雲台', cat:'transport', lat:35.1796, lng:128.9382, transport:'輕軌+地鐵 約70分鐘' },
-  { day:1, time:'08:30', name:'海雲台飯店寄行李', desc:'先寄放行李，輕裝出發', cat:'stay', lat:35.1605, lng:129.1624, transport:'步行 10分鐘' },
-  { day:1, time:'09:00', name:'海雲台市場', desc:'❗ 必吃：31公分刀削麵！超長麵條超有噱頭\n還有魚板、堅果黑糖餅（씨앗호떡）、現烤海鮮\n❗ 1月草莓正當季，又大又甜又便宜！', cat:'food', lat:35.1631, lng:129.1636, transport:'步行 10分鐘' },
-  { day:1, time:'10:30', name:'海雲台海水浴場散步', desc:'冬日海邊散步，感受釜山海洋氛圍', cat:'sight', lat:35.1588, lng:129.1600, transport:'地鐵 10分鐘' },
-  { day:1, time:'11:30', name:'新世界百貨 Centum City', desc:'❗ 必逛：金氏世界紀錄最大百貨公司\n美食街、免稅店、頂樓溜冰場\n伴手禮＋退稅一次搞定', cat:'shop', lat:35.1690, lng:129.1295, transport:'計程車 15分鐘' },
-  { day:1, time:'17:30', name:'🔄 Yacht Holic 夜間遊艇', desc:'二選一：夜間遊艇 或 廣安里海水浴場／廣安大橋\n💰 遊艇不能用 pass，自費約 ₩30,000/人\n海上看海雲台夜景＋廣安大橋燈光\nDay 2 遊艇訂不到或時間不行就改今晚搭', cat:'sight', lat:35.1562, lng:129.1452, transport:'計程車 15分鐘（搭遊艇就直接去吃晚餐）' },
-  { day:1, time:'17:30', name:'🔄 廣安里海水浴場／廣安大橋', desc:'二選一：搭遊艇就跳過\n海邊咖啡廳放空，啤酒配廣安大橋燈光秀\n日落約 17:40，之後大橋燈光亮起', cat:'sight', lat:35.1532, lng:129.1187, transport:'步行 10分鐘' },
-  { day:1, time:'19:00', name:'人蔘雞湯（晚餐）', desc:'❗ 必吃：冬天暖胃首選，一人一鍋', cat:'food', lat:35.1560, lng:129.1200, transport:'地鐵 20分鐘' },
-  { day:1, time:'21:00', name:'海雲台飯店 Check-in', desc:'入住休息，明天是通行證日', cat:'stay', lat:35.1605, lng:129.1624, transport:'' },
-
-  // ===== Day 2 (1/21 四) — 通行證日，晚上移動到西面 =====
-  { day:2, time:'09:00', name:'退房，行李寄放海雲台飯店', desc:'🧳 早上先退房，行李寄放飯店，輕裝出發', cat:'stay', lat:35.1605, lng:129.1624, transport:'計程車 約25分鐘' },
-  { day:2, time:'10:00', name:'Skyline Luge（🎫 啟用 Visit Busan Pass）', desc:'❗ 在這裡第一次掃碼啟用 pass，約 10:00 開始計時，Day 3 約 10:00 到期\n今天的通行證景點：Luge、海邊小火車、Spa Land（遊艇不能用 pass）\n明早松島纜車要在到期前掃碼\n🛷 可玩 2 趟，坐小車從山坡滑下來，海景超美\n📹 可免費借頭戴式攝影機，看完影片喜歡再買 ₩10,000', cat:'sight', lat:35.1920, lng:129.2130, transport:'步行 10分鐘' },
-  { day:2, time:'11:30', name:'東釜山樂天 Outlets＋午餐（美食街）', desc:'吃飯＋逛街一次解決\n⚠️ 13:30 前要出發去尾浦搭膠囊', cat:'shop', lat:35.1912, lng:129.2117, transport:'計程車 約25分鐘' },
-  { day:2, time:'14:00', name:'天空膠囊（尾浦 → 青沙浦）✅ 已訂', desc:'✅ 已訂 14:00～14:30 尾浦出發時段，提早 10 分鐘到\n不用 pass，2-4人一車的透明膠囊，高架軌道沿海岸行駛\n💰 3人一台車 ₩45,000', cat:'sight', lat:35.1613, lng:129.1715, transport:'膠囊列車 約30分鐘' },
-  { day:2, time:'14:45', name:'海邊小火車（青沙浦 → 松亭）', desc:'🎫 通行證景點：沿海岸線行駛的觀光列車\n⚡ 到松亭有時間可以在海邊走一下', cat:'sight', lat:35.1880, lng:129.2030, transport:'計程車 約20分鐘' },
-  { day:2, time:'15:45', name:'Spa Land Centum City', desc:'🎫 通行證景點：韓國最大汗蒸幕\n多種主題池＋休息區，好好放鬆\n💰 原價 ₩22,000/人\n⚠️ 17:30 要離開去搭遊艇', cat:'sight', lat:35.1695, lng:129.1316, transport:'計程車 15分鐘' },
-  { day:2, time:'18:00', name:'Yacht Holic 夜間遊艇（備案：釜山塔）', desc:'💰 不能用 pass，自費約 ₩30,000/人（約 18:00～19:00）\n⚠️ 確認在哪裡上船\n海上欣賞海雲台夜景\n🔄 備案：遊艇不行就改去釜山塔夜景（🎫 釜山 pass 可用）', cat:'sight', lat:35.1562, lng:129.1452, transport:'地鐵 約50分鐘（回海雲台拿行李再到西面）' },
-  { day:2, time:'20:30', name:'移動到 Allzib Archive 4H Check-in', desc:'先回海雲台飯店拿寄放的行李\n海雲台站搭 2 號線到西面，轉 1 號線往新平方向 2 站到凡一站（或直接計程車約 30 分鐘）', cat:'stay', lat:35.1415, lng:129.0605, transport:'計程車 15分鐘' },
-  { day:2, time:'21:30', name:'荒嶺山烽火台', desc:'⚡ 有體力再去：俯瞰西面＋廣安大橋夜景\n搭計程車上山', cat:'sight', lat:35.1556, lng:129.0817, transport:'' },
-
-  // ===== Day 3 (1/22 五) — 松島＋甘川＋南浦＋影島 =====
-  { day:3, time:'08:30', name:'從凡一飯店出發', desc:'⚠️ 通行證約 10:00 到期，先去松島纜車', cat:'stay', lat:35.1415, lng:129.0605, transport:'地鐵+計程車 約35分鐘' },
-  { day:3, time:'09:15', name:'松島纜車', desc:'❗ 🎫 通行證景點：要在 pass 到期前掃碼！\n跨海纜車，腳下就是海', cat:'sight', lat:35.0760, lng:129.0170, transport:'計程車 15分鐘' },
-  { day:3, time:'10:30', name:'甘川文化村', desc:'彩色階梯村落，小王子雕像必拍', cat:'sight', lat:35.0973, lng:129.0105, transport:'計程車 15分鐘' },
-  { day:3, time:'12:30', name:'午餐：BIFF 廣場附近', desc:'在 BIFF 廣場附近找餐廳吃午餐', cat:'food', lat:35.0980, lng:129.0285, transport:'步行 3分鐘' },
-  { day:3, time:'13:30', name:'BIFF 廣場', desc:'飯後吃糖餅當點心\n還有辣炒年糕、烤魷魚等小吃', cat:'food', lat:35.0976, lng:129.0280, transport:'步行 5分鐘' },
-  { day:3, time:'13:45', name:'南浦洞換錢所', desc:'南浦洞匯率最好，大筆換錢在這', cat:'shop', lat:35.1000, lng:129.0295, transport:'步行 10分鐘' },
-  { day:3, time:'14:00', name:'札嘎其市場（逛逛）', desc:'韓國最大海鮮市場，走過去看看就好\n⚠️ 聽說會宰觀光客，不在這裡吃', cat:'sight', lat:35.0966, lng:129.0306, transport:'公車/計程車 15分鐘' },
-  { day:3, time:'14:30', name:'白淺灘文化村', desc:'影島海岸懸崖上的彩色村落\n沿步道慢慢走，看絕美海景', cat:'sight', lat:35.0720, lng:129.0580, transport:'步行或公車 10分鐘' },
-  { day:3, time:'16:00', name:'Cafe Age 吊索咖啡廳', desc:'影島絕壁上的吊索咖啡廳\n搭吊索滑過海崖取咖啡，超刺激\n💰 吊索一次約 NT$400', cat:'sight', lat:35.0765, lng:129.0460, transport:'計程車 15分鐘' },
-  { day:3, time:'17:30', name:'樂天百貨（光復店）＋樂天超市', desc:'百貨和超市就在旁邊，晚餐前順便逛', cat:'shop', lat:35.0975, lng:129.0365, transport:'步行 10分鐘' },
-  { day:3, time:'19:30', name:'富平罐頭夜市（推薦國際炸雞、紅豆奶油艾草麻吉）', desc:'❗ 推薦：國際炸雞、紅豆奶油艾草麻吉\n約 19:30 開始，各種韓式小吃攤，邊走邊吃', cat:'food', lat:35.1041, lng:129.0271, transport:'地鐵 15分鐘' },
-  { day:3, time:'21:00', name:'回凡一飯店', desc:'明天滑雪，早點休息', cat:'stay', lat:35.1415, lng:129.0605, transport:'' },
-
-  // ===== Day 4 (1/23 六) — 滑雪日 =====
-  { day:4, time:'07:00', name:'從凡一飯店出發', desc:'帶好保暖衣物，準備滑雪去！', cat:'stay', lat:35.1415, lng:129.0605, transport:'地鐵/計程車到西面集合點 約10分鐘（看接駁集合地點）' },
-  { day:4, time:'07:30', name:'出發前往滑雪場', desc:'KKday/Klook 一日套裝含接駁\n或三人包車前往（車程約90分鐘）', cat:'transport', lat:35.1578, lng:129.0598, transport:'包車/接駁 約90分鐘' },
-  { day:4, time:'09:30', name:'伊甸園山谷滑雪場', desc:'❗ 必去：滑雪＋裝備租借＋纜車\n初學者可報教學班（約1hr）\n💰 KKday 一日套裝約 NT$3,900/人（含接送+雪票+雪衣+雪板）', cat:'ski', lat:35.4847, lng:128.9961, transport:'包車/接駁 約90分鐘回' },
-  { day:4, time:'17:30', name:'西面烤肉一條街（晚餐）', desc:'滑完雪大口吃烤韓牛/豬五花補體力', cat:'food', lat:35.1578, lng:129.0598, transport:'步行 5分鐘' },
-  { day:4, time:'19:00', name:'西面地下街', desc:'❗ 必逛：衣服、飾品、美妝、零食\n釜山最大地下購物街，價格親民好逛', cat:'shop', lat:35.1570, lng:129.0590, transport:'地鐵 1號線 2站 約10分鐘' },
-  { day:4, time:'21:00', name:'回凡一飯店', desc:'滑雪一整天，好好休息', cat:'stay', lat:35.1415, lng:129.0605, transport:'' },
-
-  // ===== Day 5 (1/24 日) — 醫美＋回程 =====
-  { day:5, time:'09:00', name:'退房，行李寄放飯店', desc:'輕裝出發，最後一天', cat:'stay', lat:35.1415, lng:129.0605, transport:'地鐵/計程車 約10分鐘' },
-  { day:5, time:'10:00', name:'醫美', desc:'❗ 一定要先預約！大約留 2～3 小時', cat:'shop', lat:35.1560, lng:129.0600, transport:'地鐵 約20分鐘' },
-  { day:5, time:'13:00', name:'光復路時尚街', desc:'衣服、美妝、伴手禮一次逛', cat:'shop', lat:35.0995, lng:129.0320, transport:'地鐵 約20分鐘' },
-  { day:5, time:'15:00', name:'樂天超市補貨（西面）', desc:'最後一波補貨，買伴手禮', cat:'shop', lat:35.1571, lng:129.0618, transport:'地鐵 約20分鐘' },
-  { day:5, time:'16:30', name:'國際市場', desc:'⚡ 有時間再去（晚上約 19:00～20:00 關門）\n各式韓國小物', cat:'shop', lat:35.1017, lng:129.0281, transport:'地鐵 約20分鐘' },
-  { day:5, time:'18:00', name:'回飯店拿行李，出發去機場', desc:'⚠️ 最晚起飛前 3 小時出發（18:50 前）\n凡一到機場約 50～60 分鐘（1號線到西面→2號線到沙上→輕軌）', cat:'stay', lat:35.1415, lng:129.0605, transport:'地鐵+輕軌 約50～60分鐘' },
-  { day:5, time:'19:00', name:'金海機場', desc:'21:50 起飛 → 桃園 23:40 抵達', cat:'transport', lat:35.1796, lng:128.9382, transport:'' },
-];
-
-let currentDay = 1;
-let editingIdx = -1;
-let map, markersLayer, routeLayer;
-
-// ===== TABS =====
-const TAB_ORDER = ['itinerary','map','hotel','checklist'];
-function switchTab(tab) {
-  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i === TAB_ORDER.indexOf(tab)));
-  TAB_ORDER.forEach(t => document.getElementById('tab-'+t).classList.toggle('active', t===tab));
-  if (tab === 'map') {
-    setTimeout(() => {
-      initMiniMap();
-      if (!map) initMap();
-      else map.invalidateSize();
-      renderMap();
-    }, 100);
-  }
-  if (tab === 'hotel') {
-    setTimeout(() => initHotelMap(), 100);
-  }
-  if (tab === 'checklist') loadChecklist();
-}
-
-// ===== TRANSPORT TYPE DETECTION =====
-function getTransportClass(transport) {
-  if (!transport) return 't-default';
-  const t = transport.toLowerCase();
-  if (t.includes('地鐵') || t.includes('輕軌') || t.includes('列車')) return 't-rail';
-  if (t.includes('公車') || t.includes('接駁')) return 't-bus';
-  if (t.includes('步行')) return 't-walk';
-  if (t.includes('包車') || t.includes('計程車')) return 't-car';
-  return 't-default';
-}
-
-// ===== RENDER TIMELINE =====
-function renderDayBar() {
-  const days = [...new Set(tripData.map(s=>s.day))].sort();
-  ['day-bar','map-day-bar'].forEach(id => {
-    const bar = document.getElementById(id);
-    bar.innerHTML = '';
-    const labels = ['','1/20 (三)','1/21 (四)','1/22 (五)','1/23 (六)','1/24 (日)'];
-    days.forEach(d => {
-      const chip = document.createElement('button');
-      chip.className = 'day-chip' + (d===currentDay?' active':'');
-      chip.textContent = `Day ${d}　${labels[d]||''}`;
-      chip.onclick = () => { currentDay = d; renderAll(); };
-      bar.appendChild(chip);
-    });
-    const all = document.createElement('button');
-    all.className = 'day-chip' + (currentDay===0?' active':'');
-    all.textContent = '全部';
-    all.onclick = () => { currentDay = 0; renderAll(); };
-    bar.appendChild(all);
-  });
-}
-
-function renderTimeline() {
-  const tl = document.getElementById('timeline');
-  const spots = currentDay === 0 ? tripData : tripData.filter(s => s.day === currentDay);
-  tl.innerHTML = '';
-  spots.forEach((spot, i) => {
-    const globalIdx = tripData.indexOf(spot);
-    // Transport badge
-    if (i > 0 && spots[i-1].transport) {
-      const tb = document.createElement('div');
-      tb.className = 'transport-badge';
-      const tClass = getTransportClass(spots[i-1].transport);
-      tb.innerHTML = `➜ <span class="${tClass}">${spots[i-1].transport}</span>`;
-      tl.appendChild(tb);
-    }
-    const item = document.createElement('div');
-    item.className = `timeline-item cat-${spot.cat}`;
-    item.style.animationDelay = `${i * 0.06}s`;
-    item.draggable = true;
-    item.dataset.idx = globalIdx;
-    item.ondragstart = onDragStart;
-    item.ondragover = onDragOver;
-    item.ondrop = onDrop;
-    item.ondragend = onDragEnd;
-    item.ondblclick = () => openEditModal(globalIdx);
-    const isLast = i === spots.length - 1;
-    const isMust = spot.desc.includes('❗');
-    item.innerHTML = `
-      <div class="time-col">${spot.time}</div>
-      <div class="dot-line"><div class="dot">${i+1}</div>${isLast?'':'<div class="line"></div>'}</div>
-      <div class="card">
-        ${isMust ? '<div class="must-badge">必去！</div>' : ''}
-        <h3>${ICONS[spot.cat]} ${spot.name}</h3>
-        <p>${spot.desc.replace(/\n/g,'<br>')}</p>
-        <span class="tag">${CAT_LABEL[spot.cat]}</span>
-        ${currentDay===0?`<span class="tag">Day ${spot.day}</span>`:''}
-      </div>`;
-    tl.appendChild(item);
-  });
-  updateStats();
-}
-
-function updateStats() {
-}
-
-// ===== DRAG & DROP =====
-let dragIdx = -1;
-function onDragStart(e) { dragIdx = +e.currentTarget.dataset.idx; e.currentTarget.classList.add('dragging'); }
-function onDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
-function onDragEnd(e) { document.querySelectorAll('.timeline-item').forEach(el => el.classList.remove('dragging','drag-over')); }
-function onDrop(e) {
-  e.preventDefault();
-  const targetIdx = +e.currentTarget.dataset.idx;
-  e.currentTarget.classList.remove('drag-over');
-  if (dragIdx === targetIdx) return;
-  const item = tripData.splice(dragIdx, 1)[0];
-  const newTarget = targetIdx > dragIdx ? targetIdx - 1 : targetIdx;
-  item.day = tripData[Math.min(newTarget, tripData.length-1)].day;
-  tripData.splice(newTarget, 0, item);
-  save(); renderAll();
-}
-
-// ===== BUSAN BOUNDARY (simplified GeoJSON) =====
-const BUSAN_BOUNDARY = [
-  [35.3917,128.8530],[35.3850,128.8750],[35.3700,128.9000],[35.3550,128.9200],
-  [35.3400,128.9350],[35.3200,128.9500],[35.3050,128.9700],[35.2900,128.9900],
-  [35.2800,129.0100],[35.2750,129.0350],[35.2700,129.0600],[35.2680,129.0850],
-  [35.2600,129.1050],[35.2500,129.1200],[35.2400,129.1400],[35.2300,129.1600],
-  [35.2150,129.1750],[35.2000,129.1900],[35.1900,129.2100],[35.1850,129.2300],
-  [35.1700,129.2400],[35.1550,129.2350],[35.1400,129.2200],[35.1300,129.2000],
-  [35.1200,129.1800],[35.1100,129.1650],[35.1000,129.1500],[35.0900,129.1350],
-  [35.0800,129.1150],[35.0700,129.0950],[35.0600,129.0800],[35.0500,129.0600],
-  [35.0450,129.0400],[35.0500,129.0200],[35.0550,129.0000],[35.0650,128.9800],
-  [35.0750,128.9650],[35.0900,128.9500],[35.1050,128.9400],[35.1200,128.9300],
-  [35.1400,128.9200],[35.1600,128.9100],[35.1800,128.9050],[35.2000,128.9000],
-  [35.2200,128.8900],[35.2400,128.8850],[35.2600,128.8700],[35.2800,128.8600],
-  [35.3000,128.8550],[35.3200,128.8500],[35.3400,128.8450],[35.3600,128.8450],
-  [35.3800,128.8480],[35.3917,128.8530]
-];
-
-// ===== MAP =====
-let miniMap;
-function initMiniMap() {
-  if (miniMap) return;
-  miniMap = L.map('mini-map', {
-    zoomControl: false, attributionControl: false,
-    dragging: false, scrollWheelZoom: false,
-    doubleClickZoom: false, touchZoom: false,
-    keyboard: false, boxZoom: false
-  }).setView([35.18, 129.07], 10);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/voyager/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19
-  }).addTo(miniMap);
-  // Draw Busan boundary on mini map
-  L.polygon(BUSAN_BOUNDARY, {
-    color: '#F2A497', weight: 3, fillColor: '#F2A497', fillOpacity: 0.15, dashArray: '6 4'
-  }).addTo(miniMap);
-  // Add label
-  L.marker([35.18, 129.07], {
-    icon: L.divIcon({
-      className: '',
-      html: '<div style="font-size:11px;font-weight:700;color:#3E3A39;text-shadow:1px 1px 2px #fff;white-space:nowrap;">📍 부산 釜山</div>',
-      iconSize: [80, 20], iconAnchor: [40, 10]
-    })
-  }).addTo(miniMap);
-}
-
-function initMap() {
-  map = L.map('map', { zoomControl: true }).setView([35.15, 129.06], 12);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 19
-  }).addTo(map);
-  // Draw Busan boundary on main map
-  L.polygon(BUSAN_BOUNDARY, {
-    color: '#F2A497', weight: 2.5, fillColor: '#F2A497', fillOpacity: 0.06, dashArray: '8 5'
-  }).addTo(map);
-  markersLayer = L.layerGroup().addTo(map);
-  routeLayer = L.layerGroup().addTo(map);
-
-  // Area labels
-  const areas = [
-    { lat:35.1578, lng:129.058, name:'西面', sub:'서면', cls:'' },
-    { lat:35.160, lng:129.165, name:'海雲台', sub:'해운대', cls:'' },
-    { lat:35.153, lng:129.118, name:'廣安里', sub:'광안리', cls:'' },
-    { lat:35.098, lng:129.030, name:'南浦洞', sub:'남포동', cls:'' },
-    { lat:35.097, lng:129.010, name:'甘川文化村', sub:'감천문화마을', cls:'' },
-    { lat:35.070, lng:129.058, name:'影島', sub:'영도', cls:'' },
-    { lat:35.180, lng:128.938, name:'✈️ 金海機場', sub:'김해공항', cls:'' },
-    { lat:35.155, lng:129.055, name:'田浦洞', sub:'전포동', cls:'' },
-    { lat:35.140, lng:129.200, name:'🌊 東海', sub:'', cls:'area-sea' },
-  ];
-  const areaLayer = L.layerGroup().addTo(map);
-  areas.forEach(a => {
-    const icon = L.divIcon({
-      className: '',
-      html: `<div class="area-label ${a.cls}">${a.name}${a.sub?'<span class="area-sub">'+a.sub+'</span>':''}</div>`,
-      iconSize: [0, 0], iconAnchor: [0, 0]
-    });
-    L.marker([a.lat, a.lng], { icon, interactive: false }).addTo(areaLayer);
-  });
-}
-
-function renderMap() {
-  if (!map) return;
-  markersLayer.clearLayers();
-  routeLayer.clearLayers();
-  const spots = currentDay === 0 ? tripData : tripData.filter(s => s.day === currentDay);
-  const bounds = [];
-  spots.forEach((spot, i) => {
-    if (!spot.lat || !spot.lng) return;
-    const color = COLORS[spot.cat];
-    const icon = L.divIcon({
-      className: 'custom-marker',
-      html: `<div class="marker-pin" style="background:${color}"><span>${ICONS[spot.cat]}</span></div>
-             <div class="marker-label">${i+1}. ${spot.name}</div>`,
-      iconSize: [30, 42], iconAnchor: [15, 42]
-    });
-    const marker = L.marker([spot.lat, spot.lng], { icon, draggable: false });
-    marker.bindPopup(`<b>${spot.name}</b><br>${spot.desc.replace(/\n/g,'<br>')}<br><i>${spot.time}</i>`);
-    markersLayer.addLayer(marker);
-    bounds.push([spot.lat, spot.lng]);
-  });
-
-  // Draw route lines
-  for (let i = 0; i < spots.length - 1; i++) {
-    if (!spots[i].lat || !spots[i+1].lat) continue;
-    L.polyline([[spots[i].lat, spots[i].lng],[spots[i+1].lat, spots[i+1].lng]], {
-      color: COLORS[spots[i].cat], weight: 2, opacity: 0.7, dashArray: '8 6'
-    }).addTo(routeLayer);
-  }
-
-  if (bounds.length) map.fitBounds(bounds, { padding: [50, 50] });
-  renderRoutePanel(spots);
-}
-
-function renderRoutePanel(spots) {
-  const panel = document.getElementById('route-list');
-  panel.innerHTML = '';
-  for (let i = 0; i < spots.length - 1; i++) {
-    if (!spots[i].transport) continue;
-    const div = document.createElement('div');
-    div.className = 'route-item';
-    div.innerHTML = `<div class="route-from-to">${spots[i].name} → ${spots[i+1].name}</div>
-                     <div class="route-detail">🚗 ${spots[i].transport}</div>`;
-    panel.appendChild(div);
-  }
-}
-
-// ===== MODAL =====
-function openEditModal(idx) {
-  editingIdx = idx;
-  const s = tripData[idx];
-  document.getElementById('modal-title').textContent = '編輯景點';
-  document.getElementById('m-name').value = s.name;
-  document.getElementById('m-time').value = s.time;
-  document.getElementById('m-desc').value = s.desc;
-  document.getElementById('m-cat').value = s.cat;
-  document.getElementById('m-lat').value = s.lat;
-  document.getElementById('m-lng').value = s.lng;
-  document.getElementById('m-transport').value = s.transport || '';
-  document.getElementById('btn-del').style.display = '';
-  document.getElementById('modal').classList.add('show');
-}
-
-function openAddModal() {
-  editingIdx = -1;
-  document.getElementById('modal-title').textContent = '新增景點';
-  ['m-name','m-time','m-desc','m-transport'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('m-cat').value = 'sight';
-  document.getElementById('m-lat').value = 35.15;
-  document.getElementById('m-lng').value = 129.06;
-  document.getElementById('btn-del').style.display = 'none';
-  document.getElementById('modal').classList.add('show');
-}
-
-function closeModal() { document.getElementById('modal').classList.remove('show'); }
-
-function saveSpot() {
-  const spot = {
-    day: currentDay || 1,
-    time: document.getElementById('m-time').value,
-    name: document.getElementById('m-name').value,
-    desc: document.getElementById('m-desc').value,
-    cat: document.getElementById('m-cat').value,
-    lat: +document.getElementById('m-lat').value,
-    lng: +document.getElementById('m-lng').value,
-    transport: document.getElementById('m-transport').value,
-  };
-  if (editingIdx >= 0) {
-    spot.day = tripData[editingIdx].day;
-    tripData[editingIdx] = spot;
-  } else {
-    tripData.push(spot);
-  }
-  save(); closeModal(); renderAll();
-}
-
-function deleteSpot() {
-  if (editingIdx >= 0 && confirm('確定要刪除此景點？')) {
-    tripData.splice(editingIdx, 1);
-    save(); closeModal(); renderAll();
-  }
-}
-
-// ===== HOTEL MAP =====
-let hotelMap;
-function initHotelMap() {
-  if (hotelMap) return;
-  hotelMap = L.map('hotel-map', {
-    zoomControl: false, attributionControl: false
-  }).setView([35.145, 129.10], 12);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/voyager/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19
-  }).addTo(hotelMap);
-  // Haeundae hotel area
-  L.circle([35.1605, 129.1624], {
-    radius: 300, color: '#7FC4E0', weight: 2, fillColor: '#7FC4E0', fillOpacity: 0.15, dashArray: '6 4'
-  }).addTo(hotelMap);
-  L.marker([35.1605, 129.1624], {
-    icon: L.divIcon({
-      className: 'custom-marker',
-      html: '<div class="marker-pin" style="background:#7FC4E0"><span>🏨</span></div><div class="marker-label">Seacloud（Day 1）</div>',
-      iconSize: [30, 42], iconAnchor: [15, 42]
-    })
-  }).addTo(hotelMap);
-  // Seomyeon hotel area
-  L.circle([35.1415, 129.0605], {
-    radius: 300, color: '#F2A497', weight: 2, fillColor: '#F2A497', fillOpacity: 0.15, dashArray: '6 4'
-  }).addTo(hotelMap);
-  L.marker([35.1415, 129.0605], {
-    icon: L.divIcon({
-      className: 'custom-marker',
-      html: '<div class="marker-pin" style="background:#F6D27A"><span>🏨</span></div><div class="marker-label">Allzib（Day 2–4）</div>',
-      iconSize: [30, 42], iconAnchor: [15, 42]
-    })
-  }).addTo(hotelMap);
-  // Station markers
-  L.marker([35.1593, 129.1600], {
-    icon: L.divIcon({
-      className: '',
-      html: '<div style="font-size:11px;font-weight:700;color:#3E3A39;background:var(--card-bg);border:2px solid #3E3A39;border-radius:10px;padding:1px 8px;white-space:nowrap;">🚇 海雲台站</div>',
-      iconSize: [80, 20], iconAnchor: [40, 25]
-    })
-  }).addTo(hotelMap);
-  L.marker([35.1579, 129.0590], {
-    icon: L.divIcon({
-      className: '',
-      html: '<div style="font-size:11px;font-weight:700;color:#3E3A39;background:var(--card-bg);border:2px solid #3E3A39;border-radius:10px;padding:1px 8px;white-space:nowrap;">🚇 西面站</div>',
-      iconSize: [80, 20], iconAnchor: [40, 25]
-    })
-  }).addTo(hotelMap);
-  // Fit both hotels
-  hotelMap.fitBounds([[35.1415, 129.0605],[35.1579, 129.0590],[35.1605, 129.1624]], {padding:[30,30]});
-}
-
-// ===== CHECKLIST =====
-function toggleCheck(el) {
-  el.classList.toggle('checked');
-  const key = el.dataset.key;
-  const isChecked = el.classList.contains('checked');
-  el.querySelector('.check-box').textContent = isChecked ? '✓' : '';
-  localStorage.setItem(key, isChecked ? '1' : '0');
-}
-
-function loadChecklist() {
-  document.querySelectorAll('.checklist-item').forEach(el => {
-    const key = el.dataset.key;
-    if (localStorage.getItem(key) === '1') {
-      el.classList.add('checked');
-      el.querySelector('.check-box').textContent = '✓';
-    }
-  });
-}
-
-// ===== PERSISTENCE =====
-const DATA_VERSION = 'v44';
-function save() { localStorage.setItem('busan-trip', JSON.stringify(tripData)); localStorage.setItem('busan-trip-ver', DATA_VERSION); }
-function load() {
-  const ver = localStorage.getItem('busan-trip-ver');
-  if (ver === DATA_VERSION) { const d = localStorage.getItem('busan-trip'); if (d) tripData = JSON.parse(d); }
-  else { save(); }
-}
-
-// ===== INIT =====
-function renderAll() { renderDayBar(); renderTimeline(); if (map) renderMap(); }
-load();
-renderAll();
-</script>
+<script src="data.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
