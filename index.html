@@ -960,7 +960,7 @@
         <span class="t-icon">3️⃣</span>
         <div>
           <div class="t-title">Day 3 — 西面→松島→甘川→南浦洞→影島</div>
-          <div class="t-desc">一早先搭松島纜車（Pass 約 10:30 到期），再到甘川、南浦洞、白淺灘＋Cafe Age，晚上樂天光復店＋富平罐頭夜市</div>
+          <div class="t-desc">一早先搭松島纜車（Pass 約 10:00 到期），再到甘川、南浦洞、白淺灘＋Cafe Age，晚上樂天光復店＋富平罐頭夜市</div>
         </div>
       </div>
       <div class="transport-row">
@@ -1073,7 +1073,7 @@
         <div class="check-box"></div>
         <span class="check-text">購買 Visit Busan Pass 24hr（約 NT$1,300）</span>
       </div>
-      <div class="check-note">Day 2 約 10:30 在青沙浦啟用：海邊小火車 → Luge → Spa Land →（備案：釜山塔）→ Day 3 松島纜車（10:30 前）</div>
+      <div class="check-note">Day 2 約 10:00 在 Luge 啟用：Luge → 海邊小火車 → Spa Land →（備案：釜山塔）→ Day 3 松島纜車（10:00 前）</div>
       <div class="checklist-item" onclick="toggleCheck(this)" data-key="cl-luge">
         <div class="check-box"></div>
         <span class="check-text">Skyline Luge 線上預約</span>
@@ -1167,20 +1167,18 @@ let tripData = [
   { day:1, time:'21:00', name:'海雲台飯店 Check-in', desc:'入住休息，明天是通行證日', cat:'stay', lat:35.1588, lng:129.1600, transport:'' },
 
   // ===== Day 2 (1/21 四) — 通行證日，晚上移動到西面 =====
-  { day:2, time:'09:00', name:'天空膠囊（Blue Line Park）', desc:'❗ 不用 pass：尾浦 → 青沙浦\n2-4人一車的透明膠囊，高架軌道沿海岸行駛\n💰 3人一台車 ₩45,000\n⚠️ 建議先上網預約！容易滿\n🧳 早上先退房，行李寄放海雲台飯店', cat:'sight', lat:35.1613, lng:129.1715, transport:'膠囊列車 約30分鐘' },
-  { day:2, time:'10:30', name:'🎫 青沙浦啟用 Visit Busan Pass', desc:'❗ 約 10:30 開始計時，Day 3 約 10:30 到期\n今天的通行證景點：海邊小火車、Luge、Spa Land（遊艇不能用 pass）\n明早松島纜車要在到期前掃碼', cat:'transport', lat:35.1880, lng:129.2030, transport:'步行 5分鐘' },
-  { day:2, time:'10:45', name:'海邊小火車', desc:'🎫 通行證景點：青沙浦 → 松亭\n沿海岸線行駛的觀光列車', cat:'sight', lat:35.1880, lng:129.2030, transport:'計程車 10分鐘' },
-  { day:2, time:'11:30', name:'Skyline Luge', desc:'❗ 通行證景點（🎫 通行證，可玩2趟）\n坐小車從山坡滑下來，海景超美，刺激又好玩\n📹 可免費借頭戴式攝影機，看完影片喜歡再買 ₩10,000', cat:'sight', lat:35.1920, lng:129.2130, transport:'步行 10分鐘' },
-  { day:2, time:'13:00', name:'午餐：Luge 附近', desc:'Luge 附近三選一', cat:'food', lat:35.1915, lng:129.2120, transport:'步行 5分鐘' },
-  { day:2, time:'14:00', name:'東釜山樂天 Outlets／樂天購物中心美食街', desc:'最省時間的選擇，吃飯＋逛街一次解決', cat:'shop', lat:35.1912, lng:129.2117, transport:'計程車 25分鐘' },
-  { day:2, time:'15:30', name:'Spa Land Centum City', desc:'🎫 通行證景點：韓國最大汗蒸幕\n多種主題池＋休息區，好好放鬆\n💰 原價 ₩22,000/人', cat:'sight', lat:35.1695, lng:129.1316, transport:'計程車 15分鐘' },
-  { day:2, time:'18:00', name:'Yacht Holic 夜間遊艇（備案：釜山塔）', desc:'💰 不能用 pass，自費約 ₩30,000/人（約 18:00～19:00）\n⚠️ 確認在哪裡上船\n海上欣賞海雲台夜景\n🔄 備案：遊艇不行就改去釜山塔夜景（🎫 釜山 pass 可用）', cat:'sight', lat:35.1562, lng:129.1452, transport:'計程車 15分鐘' },
-  { day:2, time:'19:30', name:'松亭海水浴場＋咖啡街', desc:'⚡ 有時間再去：海邊散步＋喝咖啡', cat:'sight', lat:35.1783, lng:129.2007, transport:'地鐵 約50分鐘（回海雲台拿行李再到西面）' },
+  { day:2, time:'09:00', name:'退房，行李寄放海雲台飯店', desc:'🧳 早上先退房，行李寄放飯店，輕裝出發', cat:'stay', lat:35.1588, lng:129.1600, transport:'計程車 約25分鐘' },
+  { day:2, time:'10:00', name:'Skyline Luge（🎫 啟用 Visit Busan Pass）', desc:'❗ 在這裡第一次掃碼啟用 pass，約 10:00 開始計時，Day 3 約 10:00 到期\n今天的通行證景點：Luge、海邊小火車、Spa Land（遊艇不能用 pass）\n明早松島纜車要在到期前掃碼\n🛷 可玩 2 趟，坐小車從山坡滑下來，海景超美\n📹 可免費借頭戴式攝影機，看完影片喜歡再買 ₩10,000', cat:'sight', lat:35.1920, lng:129.2130, transport:'步行 10分鐘' },
+  { day:2, time:'11:30', name:'東釜山樂天 Outlets＋午餐（美食街）', desc:'吃飯＋逛街一次解決\n⚠️ 13:30 前要出發去尾浦搭膠囊', cat:'shop', lat:35.1912, lng:129.2117, transport:'計程車 約25分鐘' },
+  { day:2, time:'14:00', name:'天空膠囊（尾浦 → 青沙浦）✅ 已訂', desc:'✅ 已訂 14:00～14:30 尾浦出發時段，提早 10 分鐘到\n不用 pass，2-4人一車的透明膠囊，高架軌道沿海岸行駛\n💰 3人一台車 ₩45,000', cat:'sight', lat:35.1613, lng:129.1715, transport:'膠囊列車 約30分鐘' },
+  { day:2, time:'14:45', name:'海邊小火車（青沙浦 → 松亭）', desc:'🎫 通行證景點：沿海岸線行駛的觀光列車\n⚡ 到松亭有時間可以在海邊走一下', cat:'sight', lat:35.1880, lng:129.2030, transport:'計程車 約20分鐘' },
+  { day:2, time:'15:45', name:'Spa Land Centum City', desc:'🎫 通行證景點：韓國最大汗蒸幕\n多種主題池＋休息區，好好放鬆\n💰 原價 ₩22,000/人\n⚠️ 17:30 要離開去搭遊艇', cat:'sight', lat:35.1695, lng:129.1316, transport:'計程車 15分鐘' },
+  { day:2, time:'18:00', name:'Yacht Holic 夜間遊艇（備案：釜山塔）', desc:'💰 不能用 pass，自費約 ₩30,000/人（約 18:00～19:00）\n⚠️ 確認在哪裡上船\n海上欣賞海雲台夜景\n🔄 備案：遊艇不行就改去釜山塔夜景（🎫 釜山 pass 可用）', cat:'sight', lat:35.1562, lng:129.1452, transport:'地鐵 約50分鐘（回海雲台拿行李再到西面）' },
   { day:2, time:'20:30', name:'移動到西面飯店 Check-in', desc:'先回海雲台飯店拿寄放的行李\n再搭地鐵2號線到西面 Check-in', cat:'stay', lat:35.1578, lng:129.0598, transport:'計程車 15分鐘' },
   { day:2, time:'21:30', name:'荒嶺山烽火台', desc:'⚡ 有體力再去：俯瞰西面＋廣安大橋夜景\n搭計程車上山', cat:'sight', lat:35.1556, lng:129.0817, transport:'' },
 
   // ===== Day 3 (1/22 五) — 松島＋甘川＋南浦＋影島 =====
-  { day:3, time:'08:30', name:'從西面飯店出發', desc:'⚠️ 通行證約 10:30 到期，先去松島纜車', cat:'stay', lat:35.1578, lng:129.0598, transport:'地鐵+計程車 約35分鐘' },
+  { day:3, time:'08:30', name:'從西面飯店出發', desc:'⚠️ 通行證約 10:00 到期，先去松島纜車', cat:'stay', lat:35.1578, lng:129.0598, transport:'地鐵+計程車 約35分鐘' },
   { day:3, time:'09:15', name:'松島纜車', desc:'❗ 🎫 通行證景點：要在 pass 到期前掃碼！\n跨海纜車，腳下就是海', cat:'sight', lat:35.0760, lng:129.0170, transport:'計程車 15分鐘' },
   { day:3, time:'10:30', name:'甘川文化村', desc:'彩色階梯村落，小王子雕像必拍', cat:'sight', lat:35.0973, lng:129.0105, transport:'計程車 15分鐘' },
   { day:3, time:'12:30', name:'午餐：BIFF 廣場附近', desc:'在 BIFF 廣場附近找餐廳吃午餐', cat:'food', lat:35.0980, lng:129.0285, transport:'步行 3分鐘' },
@@ -1581,7 +1579,7 @@ function loadChecklist() {
 }
 
 // ===== PERSISTENCE =====
-const DATA_VERSION = 'v42';
+const DATA_VERSION = 'v43';
 function save() { localStorage.setItem('busan-trip', JSON.stringify(tripData)); localStorage.setItem('busan-trip-ver', DATA_VERSION); }
 function load() {
   const ver = localStorage.getItem('busan-trip-ver');
