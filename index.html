@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="釜山五日遊">
 <title>釜山五日遊 2027/1/20–1/24</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css?v=202612241414">
+<link rel="stylesheet" href="style.css?v=202612241427">
 </head>
 <body>
 
@@ -36,7 +36,7 @@
   <button data-tab="transport">🚇<span>交通</span></button>
   <button data-tab="money">💰<span>記帳</span></button>
   <button data-tab="pack">🧳<span>行前準備</span></button>
-  <button data-tab="spots">🍜<span>美食打卡</span></button>
+  <button data-tab="spots">🍜<span>美食清單</span></button>
   <button data-tab="info">💡<span>實用資訊</span></button>
 </nav>
 
@@ -153,15 +153,14 @@
   </div>
 </section>
 
-<!-- 🍜 美食打卡 -->
+<!-- 🍜 美食清單 -->
 <section id="tab-spots" class="tab">
   <div class="day-chips" id="spot-filter"></div>
   <div id="spot-list" class="stack"></div>
   <div class="card">
-    <h3>➕ 新增想去的地方</h3>
+    <h3>➕ 新增想吃的</h3>
     <form id="spot-form" class="form-grid" autocomplete="off">
       <label class="span2">名稱<input name="name" required placeholder="例如：豬肉湯飯"></label>
-      <label>類型<select name="type"><option value="food">🍜 美食</option><option value="photo">📸 打卡</option></select></label>
       <label>哪一天<select name="day" id="spot-day"></select></label>
       <label class="span2">地點<input name="area" placeholder="例如：西面"></label>
       <label class="span2">備註<input name="note" placeholder="選填"></label>
@@ -210,7 +209,7 @@
 
 </main>
 
-<footer class="foot">🌊 釜山五日遊 · 記帳、行前準備、美食打卡三人共編</footer>
+<footer class="foot">🌊 釜山五日遊 · 記帳、行前準備、美食清單三人共編</footer>
 
 <div class="modal" id="modal" hidden>
   <div class="modal-box">
@@ -220,7 +219,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=202612241414"></script>
-<script type="module" src="app.js?v=202612241414"></script>
+<script src="data.js?v=202612241427"></script>
+<script type="module" src="app.js?v=202612241427"></script>
 </body>
 </html>

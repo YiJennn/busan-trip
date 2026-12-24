@@ -380,22 +380,22 @@ function renderPacking() {
   }).join('');
 }
 
-// ---------- 🍜 美食打卡 ----------
+// ---------- 🍜 美食清單 ----------
 let spots = [], spotFilter = 'all';
-const SPOT_FILTERS = [['all', '全部'], ['food', '🍜 美食'], ['photo', '📸 打卡'], ['todo', '還沒去']];
+const SPOT_FILTERS = [['all', '全部'], ['todo', '還沒吃'], ['done', '吃過了']];
 const DAY_OPTS = [['', '還沒決定'], ...DAYS.map(d => [String(d.day), `Day ${d.day}（${d.date}）`])];
 function renderSpots() {
   $('#spot-day').innerHTML = DAY_OPTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
   $('#spot-filter').innerHTML = SPOT_FILTERS.map(([v, l]) => {
-    const n = spots.filter(s => v === 'all' || (v === 'todo' ? !s.done : s.type === v)).length;
+    const n = spots.filter(s => v === 'all' || (v === 'todo' ? !s.done : !!s.done)).length;
     return `<button class="chip ${spotFilter === v ? 'active' : ''}" data-f="${v}"><b>${l}</b><small>${n} 個</small></button>`;
   }).join('');
-  const rows = spots.filter(s => spotFilter === 'all' || (spotFilter === 'todo' ? !s.done : s.type === spotFilter))
+  const rows = spots.filter(s => spotFilter === 'all' || (spotFilter === 'todo' ? !s.done : !!s.done))
     .sort((a, b) => (+a.day || 9) - (+b.day || 9) || (a.createdAt || 0) - (b.createdAt || 0));
   $('#spot-list').innerHTML = rows.map(s => `
     <div class="card spot ${s.done ? 'done' : ''}">
       <button class="check ${s.done ? 'on' : ''}" data-done="${s.id}" aria-label="完成">${s.done ? '✓' : ''}</button>
-      <div class="sp-main"><div class="sp-name">${s.type === 'food' ? '🍜' : '📸'} ${esc(s.name)}</div>
+      <div class="sp-main"><div class="sp-name">🍜 ${esc(s.name)}</div>
         <div class="sp-sub">${[s.day ? `Day ${s.day}` : '', s.area, s.note].filter(Boolean).map(esc).join('・')}</div></div>
       <button class="icon-btn" data-edit="${s.id}" aria-label="編輯">✏️</button>
     </div>`).join('') || '<p class="empty">這裡還是空的</p>';
@@ -499,13 +499,26 @@ switchTab(document.getElementById('tab-' + startTab) ? startTab : 'days');
     }
   });
 
-  // 美食打卡
+  // 美食清單
   store.seed('spots', SEED_SPOTS.map(s => ({ type: s.type, name: s.name, area: s.area || '', day: s.day ? String(s.day) : '', note: s.note || '', done: false }))).catch(console.error);
-  store.subscribe('spots', rows => { spots = rows; renderSpots(); });
+  let spotsV2 = null, migrating = false, rawSpots = [];
+  const migrateSpots = () => {
+    if (spotsV2 !== false || migrating || !spotsLoaded) return;
+    migrating = true;
+    rawSpots.filter(s => s.type === 'photo').forEach(s => store.remove('spots', s.id));
+    SPOTS_V2_ADD.forEach(name => {
+      const seed = SEED_SPOTS.find(x => x.name === name);
+      if (!rawSpots.some(s => s.name === name)) store.add('spots', { type: 'food', name, area: seed?.area || '', day: '', note: '', done: false });
+    });
+    store.setSetting('spotsV2', true);
+  };
+  let spotsLoaded = false;
+  store.subscribeSetting('spotsV2', v => { spotsV2 = !!v; migrateSpots(); });
+  store.subscribe('spots', rows => { rawSpots = rows; spots = rows.filter(s => s.type !== 'photo'); spotsLoaded = true; renderSpots(); migrateSpots(); });
   $('#spot-form').addEventListener('submit', e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
-    store.add('spots', { type: f.type, name: f.name.trim(), day: f.day, area: f.area.trim(), note: f.note.trim(), done: false });
+    store.add('spots', { type: 'food', name: f.name.trim(), day: f.day, area: f.area.trim(), note: f.note.trim(), done: false });
     e.target.name.value = ''; e.target.area.value = ''; e.target.note.value = '';
     toast('加進清單了 📍');
   });
@@ -518,12 +531,11 @@ switchTab(document.getElementById('tab-' + startTab) ? startTab : 'days');
         title: '編輯', values: s,
         fields: [
           { name: 'name', label: '名稱', required: true, span2: true },
-          { name: 'type', label: '類型', type: 'select', options: [['food', '🍜 美食'], ['photo', '📸 打卡']] },
           { name: 'day', label: '哪一天', type: 'select', options: DAY_OPTS },
           { name: 'area', label: '地點', span2: true },
           { name: 'note', label: '備註', span2: true },
         ],
-        onSave: v => store.update('spots', s.id, { name: v.name.trim(), type: v.type, day: v.day, area: v.area.trim(), note: v.note.trim() }),
+        onSave: v => store.update('spots', s.id, { name: v.name.trim(), day: v.day, area: v.area.trim(), note: v.note.trim() }),
         onDelete: () => store.remove('spots', s.id),
       });
     }

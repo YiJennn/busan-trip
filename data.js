@@ -158,16 +158,12 @@ const SEED_SPOTS = [
   { type: 'food', name: '國際炸雞', area: '富平罐頭夜市', day: 3 },
   { type: 'food', name: '紅豆奶油艾草麻吉', area: '富平罐頭夜市', day: 3 },
   { type: 'food', name: '烤韓牛／豬五花', area: '西面烤肉一條街', day: 4 },
-  { type: 'photo', name: '海雲台海水浴場', area: '海雲台', day: 1 },
-  { type: 'photo', name: '廣安大橋夜景', area: '廣安里／遊艇上', day: 1 },
-  { type: 'photo', name: 'Skyline Luge', area: '東釜山', day: 2, note: '可借頭戴式攝影機' },
-  { type: 'photo', name: '天空膠囊', area: '尾浦 → 青沙浦', day: 2 },
-  { type: 'photo', name: '松島跨海纜車', area: '松島', day: 3 },
-  { type: 'photo', name: '甘川文化村小王子雕像', area: '甘川', day: 3 },
-  { type: 'photo', name: '白淺灘文化村海景步道', area: '影島', day: 3 },
-  { type: 'photo', name: 'Cafe Age 吊索咖啡廳', area: '影島', day: 3 },
-  { type: 'photo', name: '伊甸園山谷滑雪場', area: '梁山', day: 4 },
-  { type: 'photo', name: '荒嶺山烽火台夜景', area: '西面', day: 2, note: '有體力再去' },
+  { type: 'food', name: '超商優格', area: '便利商店' },
+  { type: 'food', name: '麝香葡萄', area: '市場／超市' },
+  { type: 'food', name: 'Olive Young 餅乾', area: 'Olive Young' },
 ];
+
+// 第二版：移除打卡景點、加入新的想吃清單（已經用過舊版的手機會自動更新一次）
+const SPOTS_V2_ADD = ['超商優格', '麝香葡萄', 'Olive Young 餅乾'];
 
 const EXPENSE_CATS = ['餐飲', '交通', '住宿', '門票', '購物', '伴手禮', '醫美', '其他'];
