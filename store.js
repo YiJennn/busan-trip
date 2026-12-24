@@ -1,5 +1,5 @@
 // 共編資料層：有 Firebase 設定就用 Firestore 即時同步，沒有就存在本機 localStorage。
-import { FIREBASE_CONFIG, TRIP_ID } from './firebase-config.js';
+import { FIREBASE_CONFIG, TRIP_ID } from './firebase-config.js?v=202612241511';
 
 const FB_VER = '10.12.2';
 const statusListeners = new Set();
