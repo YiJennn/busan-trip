@@ -291,3 +291,5 @@ input:focus, select:focus { outline: 3px solid var(--sky); }
 .t-move { align-items: flex-start; }
 .day-fare { margin-top: 10px; padding-top: 10px; border-top: 2px dashed rgba(38,54,79,.25); display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .day-fare small { color: var(--ink-soft); font-size: 12px; }
+.plan-chips { padding-top: 0; }
+.plan-chips .chip { text-align: left; }

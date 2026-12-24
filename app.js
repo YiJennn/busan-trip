@@ -140,7 +140,9 @@ function dayFare(d) {
   });
   return { taxi, pub };
 }
-const dayItems = d => TRIP_ITEMS.filter(i => i.day === d).sort((a, b) => toMin(a.time) - toMin(b.time));
+const dayPlan = {};
+const planOf = d => dayPlan[d] || DAYS[d - 1]?.plans?.[0]?.key;
+const dayItems = d => TRIP_ITEMS.filter(i => i.day === d && (!i.plan || i.plan === planOf(d))).sort((a, b) => toMin(a.time) - toMin(b.time));
 const nightHotel = d => HOTELS.find(h => h.nightDays.includes(d));
 
 let curDay = Math.min(Math.max(tripDayToday(), 1), DAYS.length);
@@ -156,6 +158,7 @@ function renderDays() {
   const f = dayFare(d.day);
   $('#day-head').innerHTML = `<div class="card day-head"><h2>Day ${d.day}・${d.title}</h2><div class="sum">${d.date} (${d.wd})｜${d.summary}</div>
     ${f.taxi || f.pub ? `<div class="day-fare"><b>💸 今天交通費預估（每人）</b><span>🚕 能搭計程車就搭：約 ${won(r500(f.taxi))}</span><span>🚇🚌 盡量搭大眾運輸：約 ${won(r500(f.pub))}</span><small>計程車三人分攤；不含滑雪接駁、天空膠囊等已付費項目</small></div>` : ''}</div>`;
+  if (d.plans) $('#day-head').innerHTML += `<div class="day-chips plan-chips">${d.plans.map(p => `<button class="chip ${planOf(d.day) === p.key ? 'active' : ''}" data-plan="${p.key}"><b>${p.label}</b><small>${p.desc}</small></button>`).join('')}</div>`;
   const items = dayItems(curDay);
   let html = '';
   items.forEach((it, i) => {
@@ -185,6 +188,7 @@ function renderDays() {
   $('#timeline').innerHTML = html;
 }
 $('#day-chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { curDay = +c.dataset.day; renderDays(); } });
+$('#day-head').addEventListener('click', e => { const c = e.target.closest('[data-plan]'); if (c) { dayPlan[curDay] = c.dataset.plan; renderDays(); renderMap(); } });
 
 // ---------- 🗺️ 地圖 ----------
 let mapDay = curDay, bigMap, mapLayer;
