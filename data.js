@@ -37,10 +37,10 @@ const HOTELS = [
 
 const DAYS = [
   { day: 1, date: '1/20', wd: '三', title: '海雲台', summary: '機場 → 海雲台寄行李 → 海雲台市場 → 新世界百貨 → 夜間遊艇 或 廣安里' },
-  { day: 2, date: '1/21', wd: '四', title: '通行證日・東釜山', summary: 'Luge 啟用 Pass → Outlets 午餐 → 14:00 天空膠囊 → 海邊小火車 → Spa Land → 夜間遊艇 → 搬到凡一' },
+  { day: 2, date: '1/21', wd: '四', title: '通行證日・東釜山', summary: 'Luge 啟用 Pass → Outlets 午餐 → 回飯店 → 14:00 天空膠囊 → 海邊小火車 → Spa Land → 夜間遊艇 → 搬到凡一' },
   { day: 3, date: '1/22', wd: '五', title: '松島・甘川・南浦・影島', summary: '松島纜車（Pass 到期前）→ 甘川 → BIFF 廣場 → 札嘎其 → 白淺灘 → Cafe Age → 富平罐頭夜市' },
   { day: 4, date: '1/23', wd: '六', title: '滑雪日', summary: '伊甸園山谷滑雪場 → 西面烤肉 → 西面地下街' },
-  { day: 5, date: '1/24', wd: '日', title: '醫美・回程', summary: '醫美 → 光復路 → 樂天超市補貨 → 國際市場 → 機場' },
+  { day: 5, date: '1/24', wd: '日', title: '醫美・回程', summary: '醫美 → 國際市場 → 光復時尚街 → 樂天超市（光復店）→ 回飯店拿行李 → 機場' },
 ];
 
 const CATS = {
@@ -55,39 +55,41 @@ const CATS = {
 // 每一筆：day, time, name, desc, cat, lat, lng, transport（到下一站的交通）
 const TRIP_ITEMS = [
   // ===== Day 1 (1/20 三) — 海雲台＋東釜山 =====
-  { day:1, time:'06:10', name:'抵達金海機場', desc:'桃園 02:40 起飛 → 金海 06:10 抵達\n🛂 入境＋領行李約 1 小時\n💰 機場先換少量韓元（約₩100,000–150,000）\n搭輕軌＋地鐵前往海雲台', cat:'transport', lat:35.1796, lng:128.9382, transport:'輕軌+地鐵 約70分鐘' },
+  { day:1, time:'06:10', name:'抵達金海機場', desc:'桃園 02:40 起飛 → 金海 06:10 抵達\n🛂 入境＋領行李約 1 小時\n💰 機場先換少量韓元（約₩100,000–150,000）\n搭輕軌＋地鐵前往海雲台', cat:'transport', lat:35.1796, lng:128.9382, transport:'地鐵（轉乘一次）70分／公車 60分', pub:1800 },
   { day:1, time:'08:30', name:'海雲台飯店寄行李', desc:'先寄放行李，輕裝出發', cat:'stay', lat:35.1605, lng:129.1624, transport:'步行 10分鐘' },
   { day:1, time:'09:00', name:'海雲台市場', desc:'❗ 必吃：31公分刀削麵！超長麵條超有噱頭\n還有魚板、堅果黑糖餅（씨앗호떡）、現烤海鮮\n❗ 1月草莓正當季，又大又甜又便宜！', cat:'food', lat:35.1631, lng:129.1636, transport:'步行 10分鐘' },
-  { day:1, time:'10:30', name:'海雲台海水浴場散步', desc:'冬日海邊散步，感受釜山海洋氛圍', cat:'sight', lat:35.1588, lng:129.1600, transport:'地鐵 10分鐘' },
-  { day:1, time:'11:30', name:'新世界百貨 Centum City', desc:'❗ 必逛：金氏世界紀錄最大百貨公司\n美食街、免稅店、頂樓溜冰場\n伴手禮＋退稅一次搞定', cat:'shop', lat:35.1690, lng:129.1295, transport:'計程車 15分鐘' },
+  { day:1, time:'10:30', name:'海雲台海水浴場散步', desc:'冬日海邊散步，感受釜山海洋氛圍', cat:'sight', lat:35.1588, lng:129.1600, transport:'計程車 8分／公車 20分', taxi:8, pub:1550 },
+  { day:1, time:'11:30', name:'新世界百貨 Centum City', desc:'❗ 必逛：金氏世界紀錄最大百貨公司\n美食街、免稅店、頂樓溜冰場\n伴手禮＋退稅一次搞定', cat:'shop', lat:35.1690, lng:129.1295, transport:'到遊艇：計程車 7分／公車 20分／步行 27分｜到廣安里：計程車 11分／公車 20分（含步行 12分）', taxi:[7, 11], pub:1550 },
   { day:1, time:'17:30', name:'🔄 Yacht Holic 夜間遊艇', desc:'二選一：夜間遊艇 或 廣安里海水浴場／廣安大橋\n💰 遊艇不能用 pass，自費約 ₩30,000/人\n海上看海雲台夜景＋廣安大橋燈光\nDay 2 遊艇訂不到或時間不行就改今晚搭', cat:'sight', lat:35.1562, lng:129.1452, transport:'計程車 15分鐘（搭遊艇就直接去吃晚餐）' },
   { day:1, time:'17:30', name:'🔄 廣安里海水浴場／廣安大橋', desc:'二選一：搭遊艇就跳過\n海邊咖啡廳放空，啤酒配廣安大橋燈光秀\n日落約 17:40，之後大橋燈光亮起', cat:'sight', lat:35.1532, lng:129.1187, transport:'步行 10分鐘' },
-  { day:1, time:'19:00', name:'人蔘雞湯（晚餐）', desc:'❗ 必吃：冬天暖胃首選，一人一鍋', cat:'food', lat:35.1560, lng:129.1200, transport:'地鐵 20分鐘' },
+  { day:1, time:'19:00', name:'人蔘雞湯（晚餐）', desc:'❗ 必吃：冬天暖胃首選，一人一鍋', cat:'food', lat:35.1560, lng:129.1200, transport:'計程車 12分／公車 26分（轉乘一次）', taxi:12, pub:1550 },
   { day:1, time:'21:00', name:'海雲台飯店 Check-in', desc:'入住休息，明天是通行證日', cat:'stay', lat:35.1605, lng:129.1624, transport:'' },
 
   // ===== Day 2 (1/21 四) — 通行證日，晚上移動到西面 =====
-  { day:2, time:'09:00', name:'退房，行李寄放海雲台飯店', desc:'🧳 早上先退房，行李寄放飯店，輕裝出發', cat:'stay', lat:35.1605, lng:129.1624, transport:'計程車 約25分鐘' },
-  { day:2, time:'10:00', name:'Skyline Luge（🎫 啟用 Visit Busan Pass）', desc:'❗ 在這裡第一次掃碼啟用 pass，約 10:00 開始計時，Day 3 約 10:00 到期\n今天的通行證景點：Luge、海邊小火車、Spa Land（遊艇不能用 pass）\n明早松島纜車要在到期前掃碼\n🛷 可玩 2 趟，坐小車從山坡滑下來，海景超美\n📹 可免費借頭戴式攝影機，看完影片喜歡再買 ₩10,000', cat:'sight', lat:35.1920, lng:129.2130, transport:'步行 10分鐘' },
-  { day:2, time:'11:30', name:'東釜山樂天 Outlets＋午餐（美食街）', desc:'吃飯＋逛街一次解決\n⚠️ 13:30 前要出發去尾浦搭膠囊', cat:'shop', lat:35.1912, lng:129.2117, transport:'計程車 約25分鐘' },
+  { day:2, time:'09:00', name:'退房，行李寄放海雲台飯店', desc:'🧳 早上先退房，行李寄放飯店，輕裝出發', cat:'stay', lat:35.1605, lng:129.1624, transport:'計程車 35分', taxi:35 },
+  { day:2, time:'10:00', name:'Skyline Luge（🎫 啟用 Visit Busan Pass）', desc:'❗ 在這裡第一次掃碼啟用 pass，約 10:00 開始計時，Day 3 約 10:00 到期\n今天的通行證景點：Luge、海邊小火車、Spa Land（遊艇不能用 pass）\n明早松島纜車要在到期前掃碼\n🛷 可玩 2 趟，坐小車從山坡滑下來，海景超美\n📹 可免費借頭戴式攝影機，看完影片喜歡再買 ₩10,000', cat:'sight', lat:35.1920, lng:129.2130, transport:'步行' },
+  { day:2, time:'11:30', name:'東釜山樂天 Outlets＋午餐（美食街）', desc:'吃飯＋逛街一次解決\n⚠️ 13:10 前要出發，先回海雲台飯店再走去尾浦', cat:'shop', lat:35.1912, lng:129.2117, transport:'計程車 16分／公車 40分', taxi:16, pub:1550 },
+  { day:2, time:'13:30', name:'回海雲台飯店（放戰利品）', desc:'Outlets 買的東西先放飯店\n再走路去尾浦站搭天空膠囊', cat:'stay', lat:35.1605, lng:129.1624, transport:'步行 18分（到天空膠囊尾浦站）' },
   { day:2, time:'14:00', name:'天空膠囊（尾浦 → 青沙浦）✅ 已訂', desc:'✅ 已訂 14:00～14:30 尾浦出發時段，提早 10 分鐘到\n不用 pass，2-4人一車的透明膠囊，高架軌道沿海岸行駛\n💰 3人一台車 ₩45,000', cat:'sight', lat:35.1613, lng:129.1715, transport:'膠囊列車 約30分鐘' },
   { day:2, time:'14:45', name:'海邊小火車（青沙浦 → 松亭）', desc:'🎫 通行證景點：沿海岸線行駛的觀光列車\n⚡ 到松亭有時間可以在海邊走一下', cat:'sight', lat:35.1880, lng:129.2030, transport:'計程車 約20分鐘' },
   { day:2, time:'15:45', name:'Spa Land Centum City', desc:'🎫 通行證景點：韓國最大汗蒸幕\n多種主題池＋休息區，好好放鬆\n💰 原價 ₩22,000/人\n⚠️ 17:30 要離開去搭遊艇', cat:'sight', lat:35.1695, lng:129.1316, transport:'計程車 15分鐘' },
-  { day:2, time:'18:00', name:'Yacht Holic 夜間遊艇（備案：釜山塔）', desc:'💰 不能用 pass，自費約 ₩30,000/人（約 18:00～19:00）\n⚠️ 確認在哪裡上船\n海上欣賞海雲台夜景\n🔄 備案：遊艇不行就改去釜山塔夜景（🎫 釜山 pass 可用）', cat:'sight', lat:35.1562, lng:129.1452, transport:'地鐵 約50分鐘（回海雲台拿行李再到西面）' },
-  { day:2, time:'20:30', name:'移動到 Allzib Archive 4H Check-in', desc:'先回海雲台飯店拿寄放的行李\n海雲台站搭 2 號線到西面，轉 1 號線往新平方向 2 站到凡一站（或直接計程車約 30 分鐘）', cat:'stay', lat:35.1415, lng:129.0605, transport:'計程車 15分鐘' },
+  { day:2, time:'18:00', name:'Yacht Holic 夜間遊艇（備案：釜山塔）', desc:'💰 不能用 pass，自費約 ₩30,000/人（約 18:00～19:00）\n⚠️ 確認在哪裡上船\n海上欣賞海雲台夜景\n🔄 備案：遊艇不行就改去釜山塔夜景（🎫 釜山 pass 可用）', cat:'sight', lat:35.1562, lng:129.1452, transport:'計程車／步行回海雲台飯店' },
+  { day:2, time:'19:30', name:'海雲台飯店拿行李', desc:'拿寄放的行李，準備搬到凡一', cat:'stay', lat:35.1605, lng:129.1624, transport:'計程車 28分／地鐵 51分', taxi:28, pub:1800 },
+  { day:2, time:'20:30', name:'移動到 Allzib Archive 4H Check-in', desc:'地鐵：海雲台站搭 2 號線到西面，轉 1 號線往新平方向 2 站到凡一站\n帶行李建議搭計程車', cat:'stay', lat:35.1415, lng:129.0605, transport:'計程車 15分鐘' },
   { day:2, time:'21:30', name:'荒嶺山烽火台', desc:'⚡ 有體力再去：俯瞰西面＋廣安大橋夜景\n搭計程車上山', cat:'sight', lat:35.1556, lng:129.0817, transport:'' },
 
   // ===== Day 3 (1/22 五) — 松島＋甘川＋南浦＋影島 =====
-  { day:3, time:'08:30', name:'從凡一飯店出發', desc:'⚠️ 通行證約 10:00 到期，先去松島纜車', cat:'stay', lat:35.1415, lng:129.0605, transport:'地鐵+計程車 約35分鐘' },
-  { day:3, time:'09:15', name:'松島纜車', desc:'❗ 🎫 通行證景點：要在 pass 到期前掃碼！\n跨海纜車，腳下就是海', cat:'sight', lat:35.0760, lng:129.0170, transport:'計程車 15分鐘' },
-  { day:3, time:'10:30', name:'甘川文化村', desc:'彩色階梯村落，小王子雕像必拍', cat:'sight', lat:35.0973, lng:129.0105, transport:'計程車 15分鐘' },
+  { day:3, time:'08:30', name:'從凡一飯店出發', desc:'⚠️ 通行證約 10:00 到期，先去松島纜車', cat:'stay', lat:35.1415, lng:129.0605, transport:'計程車 22分／地鐵轉公車 45～55分', taxi:22, pub:1800 },
+  { day:3, time:'09:15', name:'松島纜車', desc:'❗ 🎫 通行證景點：要在 pass 到期前掃碼！\n跨海纜車，腳下就是海', cat:'sight', lat:35.0760, lng:129.0170, transport:'計程車 14分／公車 35～40分（轉乘一次）', taxi:14, pub:1550 },
+  { day:3, time:'10:30', name:'甘川文化村', desc:'彩色階梯村落，小王子雕像必拍', cat:'sight', lat:35.0973, lng:129.0105, transport:'計程車 10分／公車 25～30分', taxi:10, pub:1550 },
   { day:3, time:'12:30', name:'午餐：BIFF 廣場附近', desc:'在 BIFF 廣場附近找餐廳吃午餐', cat:'food', lat:35.0980, lng:129.0285, transport:'步行 3分鐘' },
-  { day:3, time:'13:30', name:'BIFF 廣場', desc:'飯後吃糖餅當點心\n還有辣炒年糕、烤魷魚等小吃', cat:'food', lat:35.0976, lng:129.0280, transport:'步行 5分鐘' },
-  { day:3, time:'13:45', name:'南浦洞換錢所', desc:'南浦洞匯率最好，大筆換錢在這', cat:'shop', lat:35.1000, lng:129.0295, transport:'步行 10分鐘' },
-  { day:3, time:'14:00', name:'札嘎其市場（逛逛）', desc:'韓國最大海鮮市場，走過去看看就好\n⚠️ 聽說會宰觀光客，不在這裡吃', cat:'sight', lat:35.0966, lng:129.0306, transport:'公車/計程車 15分鐘' },
-  { day:3, time:'14:30', name:'白淺灘文化村', desc:'影島海岸懸崖上的彩色村落\n沿步道慢慢走，看絕美海景', cat:'sight', lat:35.0720, lng:129.0580, transport:'步行或公車 10分鐘' },
-  { day:3, time:'16:00', name:'Cafe Age 吊索咖啡廳', desc:'影島絕壁上的吊索咖啡廳\n搭吊索滑過海崖取咖啡，超刺激\n💰 吊索一次約 NT$400', cat:'sight', lat:35.0765, lng:129.0460, transport:'計程車 15分鐘' },
-  { day:3, time:'17:30', name:'樂天百貨（光復店）＋樂天超市', desc:'百貨和超市就在旁邊，晚餐前順便逛', cat:'shop', lat:35.0975, lng:129.0365, transport:'步行 10分鐘' },
-  { day:3, time:'19:30', name:'富平罐頭夜市（推薦國際炸雞、紅豆奶油艾草麻吉）', desc:'❗ 推薦：國際炸雞、紅豆奶油艾草麻吉\n約 19:30 開始，各種韓式小吃攤，邊走邊吃', cat:'food', lat:35.1041, lng:129.0271, transport:'地鐵 15分鐘' },
+  { day:3, time:'13:30', name:'BIFF 廣場', desc:'飯後吃糖餅當點心\n還有辣炒年糕、烤魷魚等小吃', cat:'food', lat:35.0976, lng:129.0280, transport:'步行' },
+  { day:3, time:'13:45', name:'南浦洞換錢所', desc:'南浦洞匯率最好，大筆換錢在這', cat:'shop', lat:35.1000, lng:129.0295, transport:'步行' },
+  { day:3, time:'14:00', name:'札嘎其市場（逛逛）', desc:'韓國最大海鮮市場，走過去看看就好\n⚠️ 聽說會宰觀光客，不在這裡吃', cat:'sight', lat:35.0966, lng:129.0306, transport:'計程車 8分／公車 20分', taxi:8, pub:1550 },
+  { day:3, time:'14:30', name:'白淺灘文化村', desc:'影島海岸懸崖上的彩色村落\n沿步道慢慢走，看絕美海景', cat:'sight', lat:35.0720, lng:129.0580, transport:'計程車 7分／公車 40～45分', taxi:7, pub:1550 },
+  { day:3, time:'16:00', name:'Cafe Age 吊索咖啡廳', desc:'影島絕壁上的吊索咖啡廳\n搭吊索滑過海崖取咖啡，超刺激\n💰 吊索一次約 NT$400', cat:'sight', lat:35.0765, lng:129.0460, transport:'計程車 15分／公車 55～60分', taxi:15, pub:1550 },
+  { day:3, time:'17:30', name:'樂天百貨（光復店）＋樂天超市', desc:'百貨和超市就在旁邊，晚餐前順便逛', cat:'shop', lat:35.0975, lng:129.0365, transport:'計程車 5分／步行 18分', taxi:5 },
+  { day:3, time:'19:30', name:'富平罐頭夜市（推薦國際炸雞、紅豆奶油艾草麻吉）', desc:'❗ 推薦：國際炸雞、紅豆奶油艾草麻吉\n約 19:30 開始，各種韓式小吃攤，邊走邊吃', cat:'food', lat:35.1041, lng:129.0271, transport:'計程車 17分／地鐵 25分', taxi:17, pub:1600 },
   { day:3, time:'21:00', name:'回凡一飯店', desc:'明天滑雪，早點休息', cat:'stay', lat:35.1415, lng:129.0605, transport:'' },
 
   // ===== Day 4 (1/23 六) — 滑雪日 =====
@@ -100,10 +102,10 @@ const TRIP_ITEMS = [
 
   // ===== Day 5 (1/24 日) — 醫美＋回程 =====
   { day:5, time:'09:00', name:'退房，行李寄放飯店', desc:'輕裝出發，最後一天', cat:'stay', lat:35.1415, lng:129.0605, transport:'地鐵/計程車 約10分鐘' },
-  { day:5, time:'10:00', name:'醫美', desc:'❗ 一定要先預約！大約留 2～3 小時', cat:'shop', lat:35.1560, lng:129.0600, transport:'地鐵 約20分鐘' },
-  { day:5, time:'13:00', name:'光復路時尚街', desc:'衣服、美妝、伴手禮一次逛', cat:'shop', lat:35.0995, lng:129.0320, transport:'地鐵 約20分鐘' },
-  { day:5, time:'15:00', name:'樂天超市補貨（西面）', desc:'最後一波補貨，買伴手禮', cat:'shop', lat:35.1571, lng:129.0618, transport:'地鐵 約20分鐘' },
-  { day:5, time:'16:30', name:'國際市場', desc:'⚡ 有時間再去（晚上約 19:00～20:00 關門）\n各式韓國小物', cat:'shop', lat:35.1017, lng:129.0281, transport:'地鐵 約20分鐘' },
+  { day:5, time:'10:00', name:'醫美', desc:'❗ 一定要先預約！大約留 2～3 小時', cat:'shop', lat:35.1560, lng:129.0600, transport:'從住宿出發的時間：到國際市場 計程車 17分／地鐵 25～30分；直接到光復時尚街 計程車 14分／地鐵 25分（醫美地點確定後再調）', taxi:[14, 17], pub:1600 },
+  { day:5, time:'13:00', name:'國際市場', desc:'⚡ 可選：先逛國際市場，再走去光復時尚街\n各式韓國小物', cat:'shop', lat:35.1017, lng:129.0281, transport:'步行 6分' },
+  { day:5, time:'14:00', name:'光復時尚街', desc:'衣服、美妝、伴手禮，一路逛到底', cat:'shop', lat:35.0995, lng:129.0320, transport:'步行 9分' },
+  { day:5, time:'15:30', name:'樂天超市（光復店）補貨', desc:'最後一波補貨，買伴手禮\n⚠️ 17:15 前出發回飯店', cat:'shop', lat:35.0975, lng:129.0365, transport:'計程車 12分／地鐵 32分', taxi:12, pub:1600 },
   { day:5, time:'18:00', name:'回飯店拿行李，出發去機場', desc:'⚠️ 最晚起飛前 3 小時出發（18:50 前）\n凡一到機場約 50～60 分鐘（1號線到西面→2號線到沙上→輕軌）', cat:'stay', lat:35.1415, lng:129.0605, transport:'地鐵+輕軌 約50～60分鐘' },
   { day:5, time:'19:00', name:'金海機場', desc:'21:50 起飛 → 桃園 23:40 抵達', cat:'transport', lat:35.1796, lng:128.9382, transport:'' },];
 

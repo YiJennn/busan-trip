@@ -105,7 +105,41 @@ TAB_INIT.flight = () => {
 // ---------- 📅 每日行程 ----------
 const MODES = [['輕軌', '🚈'], ['地鐵', '🚇'], ['計程車', '🚕'], ['公車', '🚌'], ['巴士', '🚌'], ['步行', '🚶'], ['包車', '🚐'], ['接駁', '🚐'], ['膠囊', '🚃'], ['遊艇', '⛵']];
 const modeIcons = t => [...new Set(MODES.filter(([k]) => t.includes(k)).map(([, i]) => i))].join('') || '➡️';
-const travelMin = t => { const m = t.match(/(\d+)(?:～\d+)?\s*分鐘/); return m ? +m[1] : 0; };
+const travelMin = t => { const m = t.match(/(\d+)(?:～\d+)?\s*分/); return m ? +m[1] : 0; };
+
+// ---------- 交通費估算 ----------
+// 釜山中型計程車（2023/6 起）：起跳 ₩4,800 含 2km，之後每 132m ₩100；時速 15km 以下每 33 秒 ₩100。
+// 用車程分鐘粗估：假設 80% 時間以約 30km/h 行駛、20% 時間塞車按時間計費，再給 ±15% 範圍。
+// 大眾運輸（交通卡）：地鐵 1 區間 ₩1,600／2 區間 ₩1,800，市區公車 ₩1,550。
+const r500 = n => Math.round(n / 500) * 500;
+function taxiMid(min) {
+  const km = min * 0.8 * 30 / 60;
+  return 4800 + Math.max(0, km - 2) * 1000 / 132 * 100 + min * 0.2 * 60 / 33 * 100;
+}
+function taxiRange(t) {
+  const [a, b] = Array.isArray(t) ? t : [t, t];
+  return [r500(taxiMid(a) * 0.85), r500(taxiMid(b) * 1.15)];
+}
+const won = n => '₩' + Math.round(n).toLocaleString();
+function fareTags(it) {
+  let h = '';
+  if (it.taxi != null) {
+    const [lo, hi] = taxiRange(it.taxi);
+    h += `<span class="tag fare">🚕 ${won(lo)}–${won(hi)}／車（每人約 ${won(Math.round((lo + hi) / 2 / PEOPLE.length / 100) * 100)}）</span>`;
+  }
+  if (it.pub != null) h += `<span class="tag fare">🚇🚌 每人約 ${won(it.pub)}</span>`;
+  return h ? `<div class="fares">${h}</div>` : '';
+}
+function dayFare(d) {
+  let taxi = 0, pub = 0;
+  dayItems(d).forEach(it => {
+    const walkOK = /步行/.test(it.transport || '');
+    const t = it.taxi != null ? (([lo, hi]) => (lo + hi) / 2 / PEOPLE.length)(taxiRange(it.taxi)) : null;
+    if (t != null) taxi += t; else if (it.pub != null) taxi += it.pub;
+    if (it.pub != null) pub += it.pub; else if (t != null && !walkOK) pub += t;
+  });
+  return { taxi, pub };
+}
 const dayItems = d => TRIP_ITEMS.filter(i => i.day === d).sort((a, b) => toMin(a.time) - toMin(b.time));
 const nightHotel = d => HOTELS.find(h => h.nightDays.includes(d));
 
@@ -119,7 +153,9 @@ function dayChipsHTML(active, withAll) {
 function renderDays() {
   $('#day-chips').innerHTML = dayChipsHTML(curDay);
   const d = DAYS[curDay - 1];
-  $('#day-head').innerHTML = `<div class="card day-head"><h2>Day ${d.day}・${d.title}</h2><div class="sum">${d.date} (${d.wd})｜${d.summary}</div></div>`;
+  const f = dayFare(d.day);
+  $('#day-head').innerHTML = `<div class="card day-head"><h2>Day ${d.day}・${d.title}</h2><div class="sum">${d.date} (${d.wd})｜${d.summary}</div>
+    ${f.taxi || f.pub ? `<div class="day-fare"><b>💸 今天交通費預估（每人）</b><span>🚕 能搭計程車就搭：約 ${won(r500(f.taxi))}</span><span>🚇🚌 盡量搭大眾運輸：約 ${won(r500(f.pub))}</span><small>計程車三人分攤；不含滑雪接駁、天空膠囊等已付費項目</small></div>` : ''}</div>`;
   const items = dayItems(curDay);
   let html = '';
   items.forEach((it, i) => {
@@ -141,7 +177,7 @@ function renderDays() {
         </div>
       </div>`;
     const sameNext = items[i + 1] && items[i + 1].time === it.time;
-    if (it.transport && !sameNext) html += `<div class="t-item"><div></div><div class="t-move"><span class="mode">${modeIcons(it.transport)}</span>${esc(it.transport)}</div></div>`;
+    if (it.transport && !sameNext) html += `<div class="t-item"><div></div><div class="t-move"><span class="mode">${modeIcons(it.transport)}</span><div>${esc(it.transport)}${fareTags(it)}</div></div></div>`;
     else html += '<div class="t-gap"></div>';
   });
   const h = nightHotel(curDay);
