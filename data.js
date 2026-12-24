@@ -38,7 +38,7 @@ const HOTELS = [
 const DAYS = [
   { day: 1, date: '1/20', wd: '三', title: '海雲台', summary: '機場 → 海雲台寄行李 → 海雲台市場 → 新世界百貨 → 夜間遊艇 或 廣安里' },
   { day: 2, date: '1/21', wd: '四', title: '通行證日・東釜山', summary: 'Luge 啟用 Pass → Outlets 午餐 → 回飯店 → 14:00 天空膠囊 → 海邊小火車 → Spa Land → 夜間遊艇 → 搬到凡一' },
-  { day: 3, date: '1/22', wd: '五', title: '松島・甘川・南浦・影島', summary: '松島纜車（Pass 到期前）→ 甘川 → BIFF 廣場 → 札嘎其 → 白淺灘 → Cafe Age → 樂天百貨 → 富平罐頭夜市 → 樂天超市' },
+  { day: 3, date: '1/22', wd: '五', title: '松島・甘川・南浦・影島', summary: '松島纜車（Pass 到期前）→ 甘川 → BIFF 廣場 → 札嘎其 → 白淺灘 → Cafe Age → 富平罐頭夜市 → 樂天百貨＋超市' },
   { day: 4, date: '1/23', wd: '六', title: '滑雪日', summary: '伊甸園山谷滑雪場 → 西面烤肉 → 西面地下街' },
   { day: 5, date: '1/24', wd: '日', title: '醫美・回程', summary: '醫美 → 國際市場 → 光復時尚街 → 樂天超市（光復店）→ 回飯店拿行李 → 機場' },
 ];
@@ -87,10 +87,9 @@ const TRIP_ITEMS = [
   { day:3, time:'13:45', name:'南浦洞換錢所', desc:'南浦洞匯率最好，大筆換錢在這', cat:'shop', lat:35.1000, lng:129.0295, transport:'步行' },
   { day:3, time:'14:00', name:'札嘎其市場（逛逛）', desc:'韓國最大海鮮市場，走過去看看就好\n⚠️ 聽說會宰觀光客，不在這裡吃', cat:'sight', lat:35.0966, lng:129.0306, transport:'計程車 8分／公車 20分', taxi:8, pub:1550 },
   { day:3, time:'14:30', name:'白淺灘文化村', desc:'影島海岸懸崖上的彩色村落\n沿步道慢慢走，看絕美海景', cat:'sight', lat:35.0720, lng:129.0580, transport:'計程車 7分／公車 40～45分', taxi:7, pub:1550 },
-  { day:3, time:'16:00', name:'Cafe Age 吊索咖啡廳', desc:'影島絕壁上的吊索咖啡廳\n搭吊索滑過海崖取咖啡，超刺激\n💰 吊索一次約 NT$400', cat:'sight', lat:35.0765, lng:129.0460, transport:'計程車 15分／公車 55～60分', taxi:15, pub:1550 },
-  { day:3, time:'17:30', name:'樂天百貨（光復店）', desc:'晚餐前先逛百貨，超市留到夜市後再買（不用提著逛夜市）', cat:'shop', lat:35.0975, lng:129.0365, transport:'計程車 5分／步行 18分', taxi:5 },
+  { day:3, time:'16:00', name:'Cafe Age 吊索咖啡廳', desc:'影島絕壁上的吊索咖啡廳\n搭吊索滑過海崖取咖啡，超刺激\n💰 吊索一次約 NT$400', cat:'sight', lat:35.0765, lng:129.0460, transport:'計程車約 15～20分／公車約 1 小時（依 Cafe Age 到樂天的時間推估）', taxi:[15, 20], pub:1550 },
   { day:3, time:'19:30', name:'富平罐頭夜市（推薦國際炸雞、紅豆奶油艾草麻吉）', desc:'❗ 推薦：國際炸雞、紅豆奶油艾草麻吉\n約 19:30 開始，各種韓式小吃攤，邊走邊吃', cat:'food', lat:35.1041, lng:129.0271, transport:'計程車 5分／步行 18分', taxi:5 },
-  { day:3, time:'20:30', name:'樂天超市（光復店）', desc:'買零食、伴手禮，買完直接回飯店\n⚠️ 出發前確認超市營業到幾點', cat:'shop', lat:35.0975, lng:129.0365, transport:'計程車約 17分／地鐵約 25分（參考富平出發的時間）', taxi:17, pub:1600 },
+  { day:3, time:'20:30', name:'樂天百貨＋樂天超市（光復店）', desc:'買零食、伴手禮，買完直接回飯店\n🛒 樂天超市營業到 23:00\n⚠️ 百貨可能比較早關，出發前確認', cat:'shop', lat:35.0975, lng:129.0365, transport:'計程車約 17分／地鐵約 25分（參考富平出發的時間）', taxi:17, pub:1600 },
   { day:3, time:'21:30', name:'回凡一飯店', desc:'明天滑雪，早點休息', cat:'stay', lat:35.1415, lng:129.0605, transport:'' },
 
   // ===== Day 4 (1/23 六) — 滑雪日 =====
