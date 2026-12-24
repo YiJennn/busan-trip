@@ -512,7 +512,7 @@ switchTab(document.getElementById('tab-' + startTab) ? startTab : 'days');
     photos.forEach(s => store.remove('spots', s.id));
     todo.forEach(name => {
       const seed = SEED_SPOTS.find(x => x.name === name);
-      if (!rawSpots.some(s => s.name === name)) store.add('spots', { type: 'food', name, area: seed?.area || '', day: '', note: '', done: false });
+      if (!rawSpots.some(s => s.name === name)) store.add('spots', { type: 'food', name, area: seed?.area || '', day: seed?.day ? String(seed.day) : '', note: seed?.note || '', done: false });
     });
     store.setSetting('spotsAdded', [...added, ...todo]).finally(() => { migrating = false; });
   };
