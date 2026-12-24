@@ -501,19 +501,22 @@ switchTab(document.getElementById('tab-' + startTab) ? startTab : 'days');
 
   // 美食清單
   store.seed('spots', SEED_SPOTS.map(s => ({ type: s.type, name: s.name, area: s.area || '', day: s.day ? String(s.day) : '', note: s.note || '', done: false }))).catch(console.error);
-  let spotsV2 = null, migrating = false, rawSpots = [];
+  // 移除舊版的打卡景點；把 SPOTS_ADDED 裡還沒補過的項目補進來（記在 settings.spotsAdded）
+  let added = null, rawSpots = [], spotsLoaded = false, migrating = false;
   const migrateSpots = () => {
-    if (spotsV2 !== false || migrating || !spotsLoaded) return;
+    if (added === null || !spotsLoaded || migrating) return;
+    const todo = SPOTS_ADDED.filter(n => !added.includes(n));
+    const photos = rawSpots.filter(s => s.type === 'photo');
+    if (!todo.length && !photos.length) return;
     migrating = true;
-    rawSpots.filter(s => s.type === 'photo').forEach(s => store.remove('spots', s.id));
-    SPOTS_V2_ADD.forEach(name => {
+    photos.forEach(s => store.remove('spots', s.id));
+    todo.forEach(name => {
       const seed = SEED_SPOTS.find(x => x.name === name);
       if (!rawSpots.some(s => s.name === name)) store.add('spots', { type: 'food', name, area: seed?.area || '', day: '', note: '', done: false });
     });
-    store.setSetting('spotsV2', true);
+    store.setSetting('spotsAdded', [...added, ...todo]).finally(() => { migrating = false; });
   };
-  let spotsLoaded = false;
-  store.subscribeSetting('spotsV2', v => { spotsV2 = !!v; migrateSpots(); });
+  store.subscribeSetting('spotsAdded', v => { added = Array.isArray(v) ? v : []; migrateSpots(); });
   store.subscribe('spots', rows => { rawSpots = rows; spots = rows.filter(s => s.type !== 'photo'); spotsLoaded = true; renderSpots(); migrateSpots(); });
   $('#spot-form').addEventListener('submit', e => {
     e.preventDefault();

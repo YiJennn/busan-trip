@@ -161,9 +161,10 @@ const SEED_SPOTS = [
   { type: 'food', name: '超商優格', area: '便利商店' },
   { type: 'food', name: '麝香葡萄', area: '市場／超市' },
   { type: 'food', name: 'Olive Young 餅乾', area: 'Olive Young' },
+  { type: 'food', name: '超商香蕉牛奶／草莓牛奶', area: '便利商店' },
 ];
 
-// 第二版：移除打卡景點、加入新的想吃清單（已經用過舊版的手機會自動更新一次）
-const SPOTS_V2_ADD = ['超商優格', '麝香葡萄', 'Olive Young 餅乾'];
+// 之後追加的想吃清單：已經在用的手機會自動補上（每樣只補一次，刪掉不會再出現）
+const SPOTS_ADDED = ['超商優格', '麝香葡萄', 'Olive Young 餅乾', '超商香蕉牛奶／草莓牛奶'];
 
 const EXPENSE_CATS = ['餐飲', '交通', '住宿', '門票', '購物', '伴手禮', '醫美', '其他'];
