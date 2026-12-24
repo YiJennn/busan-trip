@@ -66,7 +66,7 @@ const TRIP_ITEMS = [
   { day:1, time:'21:00', name:'海雲台飯店 Check-in', desc:'入住休息，明天是通行證日', cat:'stay', lat:35.1605, lng:129.1624, transport:'' },
 
   // ===== Day 2 (1/21 四) — 通行證日，晚上移動到西面 =====
-  { day:2, time:'09:00', name:'退房，行李寄放海雲台飯店', desc:'🧳 早上先退房，行李寄放飯店，輕裝出發', cat:'stay', lat:35.1605, lng:129.1624, transport:'計程車 35分', taxi:35 },
+  { day:2, time:'09:00', name:'退房，行李寄放海雲台飯店', desc:'🧳 早上先退房，行李寄放飯店，輕裝出發', cat:'stay', lat:35.1605, lng:129.1624, transport:'地鐵 35分（票價以現場為準）', pub:1600 },
   { day:2, time:'10:00', name:'Skyline Luge（🎫 啟用 Visit Busan Pass）', desc:'❗ 在這裡第一次掃碼啟用 pass，約 10:00 開始計時，Day 3 約 10:00 到期\n今天的通行證景點：Luge、海邊小火車、Spa Land（遊艇不能用 pass）\n明早松島纜車要在到期前掃碼\n🛷 可玩 2 趟，坐小車從山坡滑下來，海景超美\n📹 可免費借頭戴式攝影機，看完影片喜歡再買 ₩10,000', cat:'sight', lat:35.1920, lng:129.2130, transport:'步行' },
   { day:2, time:'11:30', name:'東釜山樂天 Outlets＋午餐（美食街）', desc:'吃飯＋逛街一次解決\n⚠️ 13:10 前要出發，先回海雲台飯店再走去尾浦', cat:'shop', lat:35.1912, lng:129.2117, transport:'計程車 16分／公車 40分', taxi:16, pub:1550 },
   { day:2, time:'13:30', name:'回海雲台飯店（放戰利品）', desc:'Outlets 買的東西先放飯店\n再走路去尾浦站搭天空膠囊', cat:'stay', lat:35.1605, lng:129.1624, transport:'步行 18分（到天空膠囊尾浦站）' },
